@@ -57,11 +57,12 @@ export const journey: JourneyNode[] = [
 	},
 	{
 		id: 'moving-not-growing',
-		year: '2024',
+		year: '2023–24',
 		title: 'Moving, But Not Growing',
-		summary: 'Work moved. University moved. I moved to Bangkok. Personally, I did not feel like I was moving at all.',
+		summary: 'Back to Taunggyi, then away to Bangkok. Family, university, noisy roommates, and an unexpected trip to Hanoi.',
 		side: 'right',
-		tone: 'difficult'
+		tone: 'difficult',
+		expandable: true
 	},
 	{
 		id: 'build-fail-repeat',
