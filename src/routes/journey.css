@@ -1889,6 +1889,324 @@ main {
 }
 
 
+
+/* Chapter 06 · Moving, But Not Growing */
+.chapter--moving .chapter-intro h3 {
+	max-width: 15ch;
+	font-size: clamp(3.2rem, 6.4vw, 6.6rem);
+}
+
+.moving-section {
+	max-width: 1050px;
+	margin: 0 auto;
+	padding: 8.5rem 0;
+}
+
+.moving-section + .moving-section {
+	border-top: 1px solid rgba(145, 215, 255, 0.1);
+}
+
+.moving-heading {
+	max-width: 740px;
+}
+
+.moving-heading h4,
+.moving-crossroads h4,
+.moving-ending h4 {
+	font-family: var(--display);
+	font-weight: 400;
+	font-size: clamp(2.9rem, 5.2vw, 5.4rem);
+	line-height: 0.97;
+	letter-spacing: -0.045em;
+	color: #f3f9ff;
+	margin: 1.1rem 0 2rem;
+}
+
+.moving-prose {
+	font-size: clamp(1rem, 1.3vw, 1.12rem);
+	line-height: 1.83;
+	color: #aab9c9;
+}
+
+.moving-prose p {
+	margin: 1.3rem 0;
+}
+
+.moving-prose p:first-child {
+	margin-top: 0;
+}
+
+.chapter--moving .story-photo,
+.chapter--moving .story-video {
+	margin: 0;
+	min-width: 0;
+}
+
+.chapter--moving .story-photo img,
+.chapter--moving .story-video video {
+	display: block;
+	width: 100%;
+	height: auto;
+	min-height: 0;
+	aspect-ratio: auto;
+	object-fit: contain;
+}
+
+.chapter--moving .story-video video {
+	max-height: min(75svh, 45rem);
+	background: #050a14;
+}
+
+.chapter--moving .story-photo figcaption,
+.chapter--moving .story-video figcaption {
+	font-size: 0.73rem;
+	color: #8598aa;
+	line-height: 1.65;
+	margin-top: 0.8rem;
+}
+
+.moving-graduation-photo {
+	margin-top: 4.7rem !important;
+}
+
+.moving-diploma-artifact {
+	width: min(72%, 33rem);
+	margin: 4.5rem 0 0 auto !important;
+}
+
+.moving-taunggyi-view {
+	margin: 4.5rem 0 5rem !important;
+}
+
+.moving-family-photos,
+.moving-haipa-photos,
+.moving-farewell,
+.moving-flight-pair,
+.moving-city-gallery,
+.moving-work-photos,
+.moving-hanoi-streets,
+.moving-hanoi-portraits {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1.3rem, 3.2vw, 3rem);
+	align-items: start;
+}
+
+.moving-family-photos {
+	grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+
+.moving-haipa-photos {
+	width: min(88%, 55rem);
+	margin: 5rem auto 0;
+	align-items: start;
+}
+
+.moving-haipa-video {
+	width: min(76%, 47rem);
+	margin: 4rem auto 0 !important;
+}
+
+.moving-crossroads {
+	display: grid;
+	grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+	gap: clamp(2.5rem, 6vw, 7rem);
+	align-items: start;
+	padding-top: 10rem;
+	padding-bottom: 11rem;
+}
+
+.moving-crossroads__head {
+	max-width: 30rem;
+}
+
+.moving-crossroads__story {
+	padding-top: 1.2rem;
+}
+
+.moving-crossroads__line {
+	grid-column: 1 / -1;
+	width: min(100%, 44rem);
+	font-family: var(--display);
+	font-size: clamp(2.2rem, 3.8vw, 3.9rem);
+	line-height: 1.08;
+	letter-spacing: -0.04em;
+	color: #e4f3ff;
+	margin: 4rem auto 0;
+}
+
+.moving-farewell {
+	margin: 5rem 0;
+	align-items: center;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+.moving-farewell .story-video {
+	width: min(100%, 25rem);
+	justify-self: end;
+}
+
+.moving-flight-pair {
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	align-items: center;
+	margin-top: 7rem;
+}
+
+.moving-flight-pair .story-video {
+	max-width: 29rem;
+	justify-self: center;
+}
+
+.moving-room .moving-aside,
+.moving-hanoi .moving-aside {
+	font-family: var(--display);
+	font-size: clamp(2rem, 3.4vw, 3.25rem);
+	line-height: 1.12;
+	letter-spacing: -0.03em;
+	color: var(--sky-blue-bright);
+	margin: 2.8rem 0;
+}
+
+.moving-shared-room {
+	width: min(80%, 42rem);
+	margin: 5rem auto 0 !important;
+}
+
+.moving-city-gallery {
+	margin-top: 5rem;
+	align-items: center;
+}
+
+.moving-work-photos {
+	grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+	align-items: center;
+	margin-top: 5rem;
+}
+
+.moving-work-photos .story-photo:first-child {
+	max-width: 25rem;
+	justify-self: center;
+}
+
+.moving-hanoi-arrival {
+	width: min(82%, 43rem);
+	margin: 5rem auto 6rem !important;
+}
+
+.moving-hanoi-streets {
+	margin: 0 0 6rem;
+}
+
+.moving-hanoi-portraits {
+	width: min(100%, 48rem);
+	margin: 0 auto 7rem;
+}
+
+.moving-hanoi-return {
+	max-width: 720px;
+	margin: 0 auto;
+}
+
+.moving-hanoi-return .moving-hanoi-last {
+	font-family: var(--display);
+	font-size: clamp(2rem, 3.8vw, 3.9rem);
+	line-height: 1.13;
+	letter-spacing: -0.035em;
+	color: #e8f8ff;
+	margin-top: 3rem;
+}
+
+.moving-ending {
+	max-width: 800px;
+	padding: 10rem 0 9rem;
+}
+
+.moving-ending h4 {
+	font-size: clamp(3.7rem, 6.2vw, 6.4rem);
+	max-width: 12ch;
+	margin-bottom: 3rem;
+}
+
+.moving-ending .moving-prose {
+	max-width: 650px;
+	margin-left: auto;
+}
+
+@media (max-width: 820px) {
+	.moving-section {
+		padding: 6.5rem 0;
+	}
+
+	.moving-crossroads,
+	.moving-family-photos,
+	.moving-farewell,
+	.moving-flight-pair,
+	.moving-city-gallery,
+	.moving-work-photos {
+		grid-template-columns: 1fr;
+	}
+
+	.moving-crossroads {
+		gap: 1.5rem;
+	}
+
+	.moving-crossroads__line {
+		grid-column: 1;
+		margin: 2.5rem 0 0;
+	}
+
+	.moving-diploma-artifact,
+	.moving-haipa-photos,
+	.moving-haipa-video,
+	.moving-shared-room,
+	.moving-hanoi-arrival {
+		width: 100%;
+	}
+
+	.moving-farewell .story-video,
+	.moving-flight-pair .story-video,
+	.moving-work-photos .story-photo:first-child {
+		justify-self: center;
+	}
+
+	.moving-farewell,
+	.moving-flight-pair {
+		gap: 2.5rem;
+	}
+
+	.moving-ending {
+		padding: 7rem 0;
+	}
+}
+
+@media (max-width: 560px) {
+	.moving-haipa-photos,
+	.moving-hanoi-streets {
+		grid-template-columns: 1fr;
+	}
+
+	.moving-hanoi-portraits {
+		gap: 0.8rem;
+	}
+
+	.moving-hanoi-portraits .story-photo figcaption {
+		font-size: 0.65rem;
+	}
+
+	.moving-section {
+		padding: 5.25rem 0;
+	}
+
+	.moving-heading h4 {
+		font-size: clamp(2.8rem, 12vw, 4rem);
+	}
+
+	.chapter--moving .chapter-intro h3 {
+		font-size: clamp(3rem, 14vw, 4.7rem);
+	}
+}
+
+
 .trip-beat {
 	padding: 10rem 0 7rem;
 }
