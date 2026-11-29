@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
+	import { viewportVideo } from '$lib/actions/viewportVideo';
 </script>
 
 <div class="chapter chapter--moving" in:fade={{ duration: 320 }}>
@@ -96,7 +97,7 @@
 		</div>
 		<figure class="story-video moving-haipa-video">
 			<!-- svelte-ignore a11y-media-has-caption -->
-			<video src="/images/journey/2024/haipa-river-boat.mp4" poster="/images/journey/2024/haipa-river.jpg" controls playsinline preload="none" aria-label="Riverboat video from the Haipa trip"></video>
+			<video use:viewportVideo muted loop src="/images/journey/2024/haipa-river-boat.mp4" poster="/images/journey/2024/haipa-river.jpg" controls playsinline preload="none" aria-label="Riverboat video from the Haipa trip"></video>
 			<figcaption>A short video from the trip. Some memories make more sense in motion.</figcaption>
 		</figure>
 	</section>
@@ -155,14 +156,14 @@
 			</figure>
 			<figure class="story-video">
 				<!-- svelte-ignore a11y-media-has-caption -->
-				<video src="/images/journey/2024/imu-fri-last-trip.mp4" poster="/images/journey/2024/imu-fri-last-trip.jpg" controls playsinline preload="none" aria-label="Video memory with university friends"></video>
+				<video use:viewportVideo muted loop src="/images/journey/2024/imu-fri-last-trip.mp4" poster="/images/journey/2024/imu-fri-last-trip.jpg" controls playsinline preload="none" aria-label="Video memory with university friends"></video>
 				<figcaption>A short video from that university-friends period.</figcaption>
 			</figure>
 		</div>
 		<div class="moving-flight-pair">
 			<figure class="story-video">
 				<!-- svelte-ignore a11y-media-has-caption -->
-				<video src="/images/journey/2024/leaving-myanmar-airport-seat.mp4" controls playsinline preload="metadata" aria-label="Video filmed from an airplane seat while leaving Myanmar"></video>
+				<video use:viewportVideo muted loop src="/images/journey/2024/leaving-myanmar-airport-seat.mp4" controls playsinline preload="none" aria-label="Video filmed from an airplane seat while leaving Myanmar"></video>
 				<figcaption>The journey out of Myanmar.</figcaption>
 			</figure>
 			<figure class="story-photo">
@@ -193,7 +194,7 @@
 		</div>
 		<figure class="story-video moving-shared-room">
 			<!-- svelte-ignore a11y-media-has-caption -->
-			<video src="/images/journey/2024/bangkok-shared-room.mp4" controls playsinline preload="metadata" aria-label="Video of the shared room in Bangkok"></video>
+			<video use:viewportVideo muted loop src="/images/journey/2024/bangkok-shared-room.mp4" controls playsinline preload="none" aria-label="Video of the shared room in Bangkok"></video>
 			<figcaption>The room-sharing chapter. Sleep was a different challenge here.</figcaption>
 		</figure>
 	</section>
@@ -285,7 +286,7 @@
 		</div>
 		<figure class="story-video moving-hanoi-arrival">
 			<!-- svelte-ignore a11y-media-has-caption -->
-			<video src="/images/journey/2024/vietnam-arrival.mp4" controls playsinline preload="metadata" aria-label="View from the airplane window arriving in Vietnam"></video>
+			<video use:viewportVideo muted loop src="/images/journey/2024/vietnam-arrival.mp4" controls playsinline preload="none" aria-label="View from the airplane window arriving in Vietnam"></video>
 			<figcaption>Arriving in Vietnam. The timing was… memorable.</figcaption>
 		</figure>
 		<div class="moving-hanoi-streets">
