@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
+	import { viewportVideo } from '$lib/actions/viewportVideo';
 
 	const base = '/images/journey/2019';
 </script>
@@ -133,7 +134,7 @@
 		</div>
 
 		<figure class="story-video">
-			<video autoplay muted loop playsinline preload="metadata" aria-label="A short looping clip of the roller coaster at Universal Studios">
+			<video use:viewportVideo muted loop playsinline preload="none" aria-label="A short looping clip of the roller coaster at Universal Studios">
 				<source src={`${base}/universal-rollercoaster-loop.mp4`} type="video/mp4" />
 			</video>
 			<figcaption>The ride I was already nervous about.</figcaption>
@@ -147,7 +148,7 @@
 
 		<div class="universal-solo-pair">
 			<figure class="story-video story-video--solo">
-				<video autoplay muted loop playsinline preload="metadata" aria-label="A short looping clip from walking around Universal Studios alone">
+				<video use:viewportVideo muted loop playsinline preload="none" aria-label="A short looping clip from walking around Universal Studios alone">
 					<source src={`${base}/universal-studios-solo-loop.mp4`} type="video/mp4" />
 				</video>
 				<figcaption>After separating from the group, I spent most of the day wandering around alone.</figcaption>
