@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
+	import { viewportVideo } from '$lib/actions/viewportVideo';
 
 	const base = '/images/journey/2021';
 </script>
@@ -43,7 +44,7 @@
 
 		<div class="apartment-pair">
 			<figure class="story-video apartment-media">
-				<video autoplay muted loop playsinline preload="metadata" aria-label="A short video showing the location around the unfinished Yangon apartment">
+				<video use:viewportVideo muted loop playsinline preload="none" aria-label="A short video showing the location around the unfinished Yangon apartment">
 					<source src={`${base}/yangon-unfinished-apartment.mp4`} type="video/mp4" />
 				</video>
 				<figcaption>The location — close enough to the university that we picked it anyway.</figcaption>
@@ -69,7 +70,7 @@
 		</div>
 
 		<figure class="story-video workout-composite">
-			<video autoplay muted loop playsinline preload="metadata" aria-label="A six-panel collection of home workout clips from the Yangon period">
+			<video use:viewportVideo muted loop playsinline preload="none" aria-label="A six-panel collection of home workout clips from the Yangon period">
 				<source src={`${base}/home-workout-combine.mp4`} type="video/mp4" />
 			</video>
 		</figure>
