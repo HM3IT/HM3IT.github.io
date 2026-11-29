@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
+	import { viewportVideo } from '$lib/actions/viewportVideo';
 
 	const base = '/images/journey/2020';
 </script>
@@ -81,7 +82,7 @@
 		</div>
 
 		<figure class="story-video stopped-portrait-video">
-			<video autoplay muted loop playsinline preload="metadata" aria-label="A family playing a physical Monopoly board game together during the COVID period">
+			<video use:viewportVideo muted loop playsinline preload="none" aria-label="A family playing a physical Monopoly board game together during the COVID period">
 				<source src={`${base}/monopoly.mp4`} type="video/mp4" />
 			</video>
 			<figcaption>A small memory from that period: playing Monopoly together at home.</figcaption>
@@ -117,7 +118,7 @@
 		</div>
 
 		<figure class="story-video stopped-portrait-video nasa-video">
-			<video autoplay muted loop playsinline preload="metadata" aria-label="An old recording of an early Java experiment jokingly described as trying to hack NASA">
+			<video use:viewportVideo muted loop playsinline preload="none" aria-label="An old recording of an early Java experiment jokingly described as trying to hack NASA">
 				<source src={`${base}/nasa-babe.mp4`} type="video/mp4" />
 			</video>
 			<figcaption>Early Java experimentation. NASA survived.</figcaption>
