@@ -251,16 +251,13 @@
 	<section class="first-work-bsc">
 		<div class="first-work-bsc__copy">
 			<p class="story-label">STILL A STUDENT</p>
-			<h4>For a while, I thought about stopping university.</h4>
+			<h4>Was the Diploma enough?</h4>
 			<div class="first-work-prose">
 				<p>
-					I was studying and starting my career at the same time. I wondered if the Diploma would be enough and whether continuing the BSc was worth the cost.
+					I was starting my career while still studying. I began wondering whether the Diploma was enough, or whether it made sense to keep spending money on a BSc.
 				</p>
 				<p>
-					My parents encouraged me to continue. My father called and told me not to worry about the money. My mom wanted me to finish too.
-				</p>
-				<p>
-					So I decided to keep going.
+					I didn't have an answer yet. That decision would follow me into the next year.
 				</p>
 			</div>
 		</div>
