@@ -197,7 +197,7 @@
 		></button>
 	{/if}
 
-	<aside class:graph-sidebar--open={showSidebar} class="graph-sidebar" aria-label="Graph controls">
+	<aside class={showSidebar ? 'graph-sidebar graph-sidebar--open' : 'graph-sidebar'} aria-label="Graph controls">
 		<div class="graph-sidebar__header">
 			<p class="graph-eyebrow">PROJECT ARCHIVE / 2025</p>
 			<h1>Complaint Plotter</h1>
