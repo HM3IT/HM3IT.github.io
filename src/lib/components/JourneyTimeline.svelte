@@ -7,6 +7,7 @@
 	import JourneyChapter2023 from './JourneyChapter2023.svelte';
 	import JourneyChapter2024 from './JourneyChapter2024.svelte';
 	import JourneyChapter2025 from './JourneyChapter2025.svelte';
+	import JourneyChapterCreator from './JourneyChapterCreator.svelte';
 	import type { JourneyNode } from '$lib/data/journey';
 
 	export let nodes: JourneyNode[] = [];
@@ -124,6 +125,10 @@
 					<div class="node-expansion" id={`chapter-${node.id}`}>
 						<JourneyChapter2025 />
 					</div>
+				{:else if expandedId === node.id && node.id === 'creator-detour'}
+					<div class="node-expansion" id={`chapter-${node.id}`}>
+						<JourneyChapterCreator />
+					</div>
 				{/if}
 
 				{#if expandedId === node.id && index < nodes.length - 1}
@@ -142,8 +147,8 @@
 				{/if}
 			</div>
 
-			{#if index === 6 && expandedId === null}
-				<p class="prototype-note">The first seven chapters are interactive. The remaining nodes still show the journey backbone.</p>
+			{#if index === 7 && expandedId === null}
+				<p class="prototype-note">The first eight chapters are interactive. The remaining nodes still show the journey backbone.</p>
 			{/if}
 		{/each}
 	</div>
