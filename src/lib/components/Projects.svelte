@@ -58,7 +58,7 @@
     Commitment: Provides specialized modes like plain-text, table-only, and sheet-index-based extraction, with asynchronous multi-file handling powered by queues. 
     Achievements: Demonstrated higher accuracy and faster performance than Nougat, while remaining fully compatible with Llamaparse for seamless integration into enterprise workflows.`,
 			isPrivateApp: false,
-			devYear: 2024
+			devYear: 2025
 		},
 		{
 			title: 'Text Network Analysis',
@@ -69,7 +69,7 @@
     Commitment: Built for researchers to uncover hidden patterns and semantic structures in large-scale documents. 
     Achievements: Improved clarity in analyzing academic and organizational datasets by transforming raw text into interpretable network graphs.`,
 			isPrivateApp: false,
-			devYear: 2024
+			devYear: 2025
 		},
 		{
 			title: 'SMART Cafe Bar (Internal Ordering System)',
