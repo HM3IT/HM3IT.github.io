@@ -68,9 +68,10 @@ export const journey: JourneyNode[] = [
 		id: 'build-fail-repeat',
 		year: '2024–25',
 		title: 'Build. Fail. Repeat.',
-		summary: 'Crawlers, document parsers, AI experiments and quite a few things that did not survive.',
+		summary: 'JavaScript, a pile of projects, disappearing product plans, and Gundam painting at 2 AM.',
 		side: 'left',
-		tone: 'experiment'
+		tone: 'experiment',
+		expandable: true
 	},
 	{
 		id: 'creator-detour',
