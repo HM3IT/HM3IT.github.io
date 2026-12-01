@@ -2,6 +2,7 @@
 	import { fade } from 'svelte/transition';
 
 	const base = '/images/journey/2025';
+	let showInteractiveGraph = false;
 </script>
 
 <div class="chapter chapter--build" in:fade={{ duration: 320 }}>
@@ -218,10 +219,34 @@
 		<div class="build-demo">
 			<div>
 				<p class="story-label">THE GRAPH STILL EXISTS</p>
-				<p>You can explore the interactive Complaint Plotter demo instead of just taking my word for how it looks.</p>
+				<p>
+					This is the real, interactive Complaint Plotter demo from my old portfolio.
+					Try changing the filters, switching between 2D and 3D, or rotating the clusters yourself.
+				</p>
 			</div>
-			<a href="/projects/graph" target="_blank" rel="noreferrer">Explore the live graph ↗</a>
+			<div class="build-demo__actions">
+				<button
+					class="build-demo__toggle"
+					type="button"
+					aria-expanded={showInteractiveGraph}
+					aria-controls="build-interactive-graph"
+					on:click={() => (showInteractiveGraph = !showInteractiveGraph)}
+				>
+					{showInteractiveGraph ? 'Hide interactive graph ↑' : 'Load interactive graph ↘'}
+				</button>
+				<a href="/projects/graph" target="_blank" rel="noopener noreferrer">Open full-screen ↗</a>
+			</div>
 		</div>
+		{#if showInteractiveGraph}
+			<div class="build-graph-embed" id="build-interactive-graph">
+				<iframe
+					src="/projects/graph"
+					title="Interactive Complaint Plotter — explore 2D and 3D complaint clusters"
+					loading="lazy"
+				></iframe>
+				<p>Live graph from my original portfolio. Close it when you're done to save resources.</p>
+			</div>
+		{/if}
 	</section>
 
 	<section class="build-section build-closing">
