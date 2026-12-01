@@ -96,6 +96,18 @@
 		if (tooltip) tooltip.hidden = true;
 	}
 
+	function handleClusterRange(event: Event) {
+		setTopClusters(Number((event.currentTarget as HTMLInputElement).value));
+	}
+
+	function handleTopicChange(event: Event) {
+		setTopic((event.currentTarget as HTMLSelectElement).value);
+	}
+
+	function handleCategoryChange(event: Event) {
+		setCategory((event.currentTarget as HTMLSelectElement).value);
+	}
+
 	function setTopClusters(value: number) {
 		selectedClusterCount = value;
 		selectedCluster = 'All';
@@ -224,13 +236,13 @@
 				max={sortedClusters.length}
 				step="1"
 				value={selectedClusterCount}
-				on:input={(event) => setTopClusters(Number((event.currentTarget as HTMLInputElement).value))}
+				on:input={handleClusterRange}
 			/>
 		</div>
 
 		<div class="graph-control">
 			<label for="clusterSelect" class="graph-control__label">Clusters by topic</label>
-			<select id="clusterSelect" value={selectedCluster} on:change={(event) => setTopic((event.currentTarget as HTMLSelectElement).value)}>
+			<select id="clusterSelect" value={selectedCluster} on:change={handleTopicChange}>
 				{#each topics as topic}
 					<option value={topic}>{topic}</option>
 				{/each}
@@ -239,7 +251,7 @@
 
 		<div class="graph-control">
 			<label for="categorySelect" class="graph-control__label">Complaint category</label>
-			<select id="categorySelect" value={selectedCategory} on:change={(event) => setCategory((event.currentTarget as HTMLSelectElement).value)}>
+			<select id="categorySelect" value={selectedCategory} on:change={handleCategoryChange}>
 				{#each categories as category}
 					<option value={category}>{category}</option>
 				{/each}
