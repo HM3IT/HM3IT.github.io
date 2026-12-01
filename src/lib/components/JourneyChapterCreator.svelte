@@ -40,7 +40,7 @@
 		</div>
 		<figure class="story-photo creator-low-views">
 			<img src={base + '/youtube-early-views.png'} alt="An older YouTube Studio video-insights screenshot showing just 23 views" loading="lazy" />
-			<figcaption>One of my tiny-view uploads. Yes, 23 views. Very powerful analytics. :&gt;</figcaption>
+			<figcaption>An older experiment from my archive with 23 views. Not exactly a viral hit. :&gt;</figcaption>
 		</figure>
 		<p class="creator-reference-link">
 			I learned about hooks from
