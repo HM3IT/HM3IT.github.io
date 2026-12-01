@@ -1,281 +1,519 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import type { Point2D, Point3D, PointMetadata } from 'scatter-gl';
+	import { ScatterGL, Dataset } from 'scatter-gl';
+	import type { ComplaintData } from '$lib/types/app';
+	import { distinctColors } from '$lib/utils/constant';
+	import complaintDataset from '$lib/data/complaint.json';
 
-    import type {Point2D, Point3D, PointMetadata} from 'scatter-gl';
-    import type { ComplaintData } from '$lib/types/app';
-  
-    import { onMount } from 'svelte';
-    import {distinctColors} from "$lib/utils/constant";
-    import { ScatterGL, Dataset } from 'scatter-gl';
-    import complaintDataset from '$lib/data/complaint.json';
+	const points: ComplaintData[] = complaintDataset;
+	const point2D: Point2D[] = points.map((p) => [p.x, p.y]);
+	const point3D: Point3D[] = points.map((p) => [p.x, p.y, p.z]);
+	const pointMetadata: PointMetadata[] = points.map((p) => ({
+		label: p.COMPLAINT_ID,
+		summary: p.COMPLAINT_SUMMARY,
+		comment: p.COMMENT_TEXT
+	}));
 
-    let points: ComplaintData[] = complaintDataset;
-    let is3DView = false;
-    let containerElement: HTMLDivElement;
-    let tooltip: HTMLElement;
-    let scatterGL: ScatterGL;
-    
-    let selectedClusterCount: string = 'All';
-    let selectedCategory: string = 'All';
-    let selectedCluster: string = 'All';
-    let clusterOptions = ['All'];
-  
-    let clusters: string[] = [];
-    let categories: string[] = [];
-  
-    const clusterColors = new Map();
-    const categoryColors = new Map();
-    const clusterCountMap = new Map<string, number>();
-  
-    let dataset: Dataset;
-    let point2D: Point2D[] = [];
-    let point3D: Point3D[] = [];
-    let precomputedColors: string[] = [];
-    let pointMetadata: PointMetadata[] = [];
-    let sortedClustersGlobal: string[] = [];
-  
-    const getColorForCluster = (cluster: string) => {
-      if (!clusterColors.has(cluster)) {
-        const index = clusterColors.size % distinctColors.length;
-        clusterColors.set(cluster, distinctColors[index]);
-      }
-      return clusterColors.get(cluster);
-    };
-  
-    const getColorForCategory = (category: string) => {
-      if (!categoryColors.has(category)) {
-        const index = categoryColors.size % distinctColors.length;
-        categoryColors.set(category, distinctColors[index]);
-      }
-      return categoryColors.get(category);
-    };
-  
-    const updateColors = () => {
-   
-      if (selectedCluster !== 'All') {
-        precomputedColors = points.map(p =>
-          p.topic === selectedCluster ? getColorForCluster(p.topic) || '#000000' : '#d3d3d3'
-        );
-      } else {
-        let topClusters = new Set<string>();
-        const clusterActive = selectedClusterCount !== 'All';
-        if (clusterActive) {
-          const count = parseInt(selectedClusterCount);
-          sortedClustersGlobal.slice(0, count).forEach(cl => topClusters.add(cl));
-        }
-        const categoryActive = selectedCategory !== 'All';
-  
-        precomputedColors = points.map(p => {
-          const pClusterStr = p.cluster.toString();
-          const matchCluster = topClusters.has(pClusterStr);
-          const matchCategory = p.CATEGORY === selectedCategory;
-  
-          if (clusterActive || categoryActive) {
-            if ((clusterActive && matchCluster) || (categoryActive && matchCategory)) {
-              if (clusterActive && matchCluster) {
-                return getColorForCluster(pClusterStr) || '#000000';
-              } else {
-                return getColorForCategory(p.CATEGORY) || '#000000';
-              }
-            } else {
-              return '#d3d3d3';
-            }
-          }
-          return getColorForCategory(p.CATEGORY) || '#000000';
-        });
-      }
-    };
+	const clusterCounts = new Map<string, number>();
+	const topicSet = new Set<string>();
+	const categorySet = new Set<string>();
+	for (const point of points) {
+		const id = String(point.cluster);
+		clusterCounts.set(id, (clusterCounts.get(id) ?? 0) + 1);
+		topicSet.add(point.topic);
+		categorySet.add(point.CATEGORY);
+	}
+	const sortedClusters = [...clusterCounts.keys()].sort(
+		(a, b) => (clusterCounts.get(b) ?? 0) - (clusterCounts.get(a) ?? 0)
+	);
+	const topics = ['All', ...[...topicSet].sort()];
+	const categories = ['All', ...[...categorySet].sort()];
 
+	let containerElement: HTMLDivElement;
+	let tooltip: HTMLDivElement;
+	let scatterGL: ScatterGL | null = null;
+	let dataset: Dataset | null = null;
 
-    const showTooltip =function (pointIndex: number | null) {
-      if (pointIndex !== null && pointIndex >= 0 && pointIndex < points.length) {
-        console.log(pointIndex)
-          const data = points[pointIndex];
-    
-          const rect = containerElement.getBoundingClientRect();
-   
-          tooltip.style.left = `${event.clientX - rect.left + 10}px`;
-          tooltip.style.top = `${event.clientY - rect.top + 10}px`;
-          tooltip.innerHTML = `
-            <strong>Complaint ID:</strong> ${data.COMPLAINT_ID} <br>
-            <strong>Category:</strong> ${data.CATEGORY} <br>
-            <strong>Summary:</strong> ${data.COMPLAINT_SUMMARY} <br>
-            <strong>Cluster:</strong> ${data.topic}
-          `;
-          tooltip.style.display = 'block';
-        } else {
-          tooltip.style.display = 'none';
-        }
-    }
-  
-    const initializeScatterGL = () => {
-      updateColors();
-      scatterGL = new ScatterGL(containerElement, {
-        pointColorer: (index: number) => precomputedColors[index],
-        showLabelsOnHover: true,
-        onHover: showTooltip,
-        onClick:showTooltip,
-        styles: {
-          axesVisible: true
-        },
-        orbitControls: {
-          zoomSpeed: 1.75,
-        },
-      });
-      scatterGL.render(dataset);
-    };
-  
-    onMount(async () => {
-      points.forEach(point => {
-        point2D.push([point.x, point.y]);
-        pointMetadata.push({
-          label: point.COMPLAINT_ID,
-          summary: point.COMPLAINT_SUMMARY,
-          comment: point.COMMENT_TEXT
-        });
-        const cl = point.cluster.toString();
-        clusterCountMap.set(cl, (clusterCountMap.get(cl) || 0) + 1);
-      });
+	let is3DView = false;
+	let showSidebar = false;
+	let selectedClusterCount = 0;
+	let selectedCategory = 'All';
+	let selectedCluster = 'All';
+	let precomputedColors: string[] = [];
+	let mouseX = 0;
+	let mouseY = 0;
 
-      dataset = new Dataset(point2D, pointMetadata);
-      sortedClustersGlobal = Array.from(clusterCountMap.entries())
-        .sort((a, b) => b[1] - a[1])
-        .map(entry => entry[0]);
+	const clusterColors = new Map<string, string>();
+	const categoryColors = new Map<string, string>();
 
-      for (let i = 1; i <= sortedClustersGlobal.length; i++) {
-        clusterOptions = [...clusterOptions, i.toString()];
-      }
+	function clusterColor(key: string): string {
+		if (!clusterColors.has(key)) {
+			clusterColors.set(key, distinctColors[clusterColors.size % distinctColors.length]);
+		}
+		return clusterColors.get(key) ?? '#64748b';
+	}
 
-      categories = Array.from(new Set(points.map(p => p.CATEGORY)));
+	function categoryColor(key: string): string {
+		if (!categoryColors.has(key)) {
+			categoryColors.set(key, distinctColors[categoryColors.size % distinctColors.length]);
+		}
+		return categoryColors.get(key) ?? '#64748b';
+	}
 
-      clusters = ['All', ...Array.from(new Set(points.map(p => p.topic)))];
-      initializeScatterGL();
- 
-    });
-  
-   
-    $: {
-      // Dummy dependency to ensure reactivity.
-      const dummy = selectedClusterCount + selectedCategory + selectedCluster;
-      if (scatterGL) {
-        updateColors();
-        scatterGL.render(dataset);
-      }
-    }
+	function updateColors() {
+		const top = selectedClusterCount > 0
+			? new Set(sortedClusters.slice(0, selectedClusterCount))
+			: null;
 
-    let showSidebar = false;
-  </script>
- 
- 
-<div class="flex h-screen">
-  <!-- Sidebar / Configuration Panel -->
-  <div
-  class="fixed inset-y-0 left-0 z-40 w-64 bg-gray-100/40 p-4 space-y-4 transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0"
-  class:translate-x-0={showSidebar}
-  class:-translate-x-full={!showSidebar}
->
+		precomputedColors = points.map((point) => {
+			const clusterId = String(point.cluster);
+			if (selectedCluster !== 'All') {
+				return point.topic === selectedCluster ? clusterColor(clusterId) : '#cbd5e1';
+			}
+			if (selectedCategory !== 'All') {
+				return point.CATEGORY === selectedCategory ? categoryColor(point.CATEGORY) : '#cbd5e1';
+			}
+			if (top) {
+				return top.has(clusterId) ? clusterColor(clusterId) : '#cbd5e1';
+			}
+			return categoryColor(point.CATEGORY);
+		});
+	}
 
-    <!-- Mobile close button -->
-    <div class="md:hidden flex justify-end opacity-100">
-      <button on:click={() => showSidebar = false} class="text-gray-800">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-    </div>
+	function refreshGraph() {
+		if (!scatterGL || !dataset) return;
+		updateColors();
+		scatterGL.render(dataset);
+	}
 
-    {#if !is3DView}
-      <button
-        class="border-2 border-gray-500 bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-md hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50"
-        on:click={() => { 
-          is3DView = true;
-          point3D = points.map(p => [p.x, p.y, p.z]) || [];
-          dataset = new Dataset(point3D, pointMetadata);
-        }}>
-        3D View
-      </button>
-    {:else}
-      <button
-        class="border-2 border-gray-500 bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-md hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50"
-        on:click={() => { 
-          is3DView = false;
-          dataset = new Dataset(point2D, pointMetadata);
-        }}>
-        2D View
-      </button>
-    {/if}
+	function setView(threeDimensional: boolean) {
+		if (is3DView === threeDimensional) return;
+		is3DView = threeDimensional;
+		dataset = new Dataset(is3DView ? point3D : point2D, pointMetadata);
+		refreshGraph();
+		scatterGL?.resize();
+		if (tooltip) tooltip.hidden = true;
+	}
 
-    <div>
-      <label for="clusterRange" class="block font-small mb-1">
-        Top Clusters to Highlight: {selectedClusterCount}
-      </label>
-      <input
-        id="clusterRange"
-        type="range"
-        min="1"
-        max={clusterOptions.length}
-        step="1"
-        bind:value={selectedClusterCount}
-        on:input={() => { 
-          selectedCategory = 'All';
-          selectedCluster = 'All';
-        }}
-        class="w-full"
-      />
-    </div>
-    
-    <div>
-      <label for="clusterSelect" class="block font-medium mb-1">
-        Clusters (by Topic):
-      </label>
-      <select
-        id="clusterSelect"
-        bind:value={selectedCluster}
-        on:change={() => { 
-          selectedClusterCount = 'All';
-          selectedCategory = 'All';
-        }}
-        class="w-full border-gray-300 rounded-md">
-        {#each clusters as cluster}
-          <option value={cluster}>{cluster}</option>
-        {/each}
-      </select>
-    </div>
-    
-    <div>
-      <label for="categorySelect" class="block font-medium mb-1">Select Category:</label>
-      <select
-        id="categorySelect"
-        bind:value={selectedCategory}
-        on:change={() => { 
-          selectedClusterCount = 'All';
-          selectedCluster = 'All';
-        }}
-        class="w-full border-gray-300 rounded-md">
-        <option value="All">All</option>
-        {#each categories as category}
-          <option value={category}>{category}</option>
-        {/each}
-      </select>
-    </div>
-  </div>
+	function setTopClusters(value: number) {
+		selectedClusterCount = value;
+		selectedCluster = 'All';
+		selectedCategory = 'All';
+		refreshGraph();
+	}
 
-  <!-- Main Graph Content -->
-  <div 
-   style="background-color: rgb(245, 245, 245);"
-  class="flex-1 relative p-4">
-    <!-- Hamburger menu for mobile -->
-    <button
-      on:click={() => showSidebar = true}
-      class="md:hidden absolute top-4 left-4 z-50 text-gray-800"
-    >
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
-    </button>
+	function setTopic(value: string) {
+		selectedCluster = value;
+		selectedCategory = 'All';
+		selectedClusterCount = 0;
+		refreshGraph();
+	}
 
-    <div bind:this={containerElement} class="w-full h-full bg-transparent"></div>
-    <div bind:this={tooltip} class="absolute bg-black bg-opacity-70 text-white p-1.5 rounded pointer-events-none hidden z-50"></div>
-  </div>
+	function setCategory(value: string) {
+		selectedCategory = value;
+		selectedCluster = 'All';
+		selectedClusterCount = 0;
+		refreshGraph();
+	}
+
+	function resetFilters() {
+		selectedClusterCount = 0;
+		selectedCategory = 'All';
+		selectedCluster = 'All';
+		refreshGraph();
+		scatterGL?.resetZoom();
+	}
+
+	function recordPointer(event: MouseEvent) {
+		if (!containerElement) return;
+		const bounds = containerElement.getBoundingClientRect();
+		mouseX = event.clientX - bounds.left;
+		mouseY = event.clientY - bounds.top;
+	}
+
+	function showTooltip(pointIndex: number | null) {
+		if (!tooltip) return;
+		if (typeof pointIndex !== 'number' || pointIndex < 0 || pointIndex >= points.length) {
+			tooltip.hidden = true;
+			return;
+		}
+
+		const point = points[pointIndex];
+		// textContent keeps user-provided complaint text from becoming HTML.
+		tooltip.textContent =
+			`Complaint: ${point.COMPLAINT_ID}\nCategory: ${point.CATEGORY}\nTopic: ${point.topic}\n${point.COMPLAINT_SUMMARY}`;
+		tooltip.style.left = `${Math.max(12, Math.min(mouseX + 14, containerElement.clientWidth - 290))}px`;
+		tooltip.style.top = `${Math.max(12, Math.min(mouseY + 14, containerElement.clientHeight - 130))}px`;
+		tooltip.hidden = false;
+	}
+
+	onMount(() => {
+		dataset = new Dataset(point2D, pointMetadata);
+		updateColors();
+		scatterGL = new ScatterGL(containerElement, {
+			pointColorer: (index: number) => precomputedColors[index] ?? '#64748b',
+			showLabelsOnHover: false,
+			onHover: showTooltip,
+			onClick: showTooltip,
+			rotateOnStart: false,
+			styles: { axesVisible: true },
+			orbitControls: { zoomSpeed: 1.75 }
+		});
+		scatterGL.render(dataset);
+
+		// ScatterGL only knows the dimensions of its host when rendering.
+		// This is essential when the demo is inside the journey iframe.
+		const resizeObserver = new ResizeObserver(() => {
+			if (containerElement.clientWidth && containerElement.clientHeight) {
+				scatterGL?.resize();
+			}
+		});
+		resizeObserver.observe(containerElement);
+		const onResize = () => scatterGL?.resize();
+		window.addEventListener('resize', onResize);
+
+		return () => {
+			resizeObserver.disconnect();
+			window.removeEventListener('resize', onResize);
+			scatterGL?.stopOrbitAnimation();
+			scatterGL = null;
+		};
+	});
+</script>
+
+<svelte:head>
+	<title>Complaint Plotter — Interactive Graph</title>
+	<meta name="description" content="Explore complaint clusters in an interactive 2D or 3D graph." />
+</svelte:head>
+
+<div class="graph-shell">
+	{#if showSidebar}
+		<button
+			class="graph-scrim"
+			type="button"
+			aria-label="Close graph filters"
+			on:click={() => (showSidebar = false)}
+		></button>
+	{/if}
+
+	<aside class:graph-sidebar--open={showSidebar} class="graph-sidebar" aria-label="Graph controls">
+		<div class="graph-sidebar__header">
+			<p class="graph-eyebrow">PROJECT ARCHIVE / 2025</p>
+			<h1>Complaint Plotter</h1>
+			<p>Explore groups of customer complaints in 2D and 3D.</p>
+			<button class="graph-sidebar__close" type="button" on:click={() => (showSidebar = false)} aria-label="Close filters">✕</button>
+		</div>
+
+		<div class="graph-control">
+			<span class="graph-control__label">Graph view</span>
+			<div class="graph-mode-switch" role="group" aria-label="Graph dimensions">
+				<button type="button" class:active={!is3DView} aria-pressed={!is3DView} on:click={() => setView(false)}>2D</button>
+				<button type="button" class:active={is3DView} aria-pressed={is3DView} on:click={() => setView(true)}>3D</button>
+			</div>
+		</div>
+
+		<div class="graph-control">
+			<label for="clusterRange" class="graph-control__label">Top clusters to highlight</label>
+			<div class="graph-range__value">{selectedClusterCount === 0 ? 'All clusters' : `Top ${selectedClusterCount}`}</div>
+			<input
+				id="clusterRange"
+				class="graph-range"
+				type="range"
+				min="0"
+				max={sortedClusters.length}
+				step="1"
+				value={selectedClusterCount}
+				on:input={(event) => setTopClusters(Number((event.currentTarget as HTMLInputElement).value))}
+			/>
+		</div>
+
+		<div class="graph-control">
+			<label for="clusterSelect" class="graph-control__label">Clusters by topic</label>
+			<select id="clusterSelect" value={selectedCluster} on:change={(event) => setTopic((event.currentTarget as HTMLSelectElement).value)}>
+				{#each topics as topic}
+					<option value={topic}>{topic}</option>
+				{/each}
+			</select>
+		</div>
+
+		<div class="graph-control">
+			<label for="categorySelect" class="graph-control__label">Complaint category</label>
+			<select id="categorySelect" value={selectedCategory} on:change={(event) => setCategory((event.currentTarget as HTMLSelectElement).value)}>
+				{#each categories as category}
+					<option value={category}>{category}</option>
+				{/each}
+			</select>
+		</div>
+
+		<button class="graph-reset" type="button" on:click={resetFilters}>Reset filters and zoom ↺</button>
+		<p class="graph-sidebar__foot">{points.length.toLocaleString()} complaints · Drag to explore · Scroll to zoom</p>
+	</aside>
+
+	<section class="graph-stage" aria-label="Complaint visualization">
+		<button
+			class="graph-menu"
+			type="button"
+			aria-label="Open graph filters"
+			aria-expanded={showSidebar}
+			on:click={() => (showSidebar = true)}
+		>☰ <span>Filters</span></button>
+
+		<div
+			class="graph-canvas"
+			bind:this={containerElement}
+			on:mousemove={recordPointer}
+			aria-label="Interactive visualization of complaint clusters"
+		></div>
+		<div class="graph-tooltip" bind:this={tooltip} hidden></div>
+	</section>
 </div>
 
-  
+<style>
+	.graph-shell {
+		display: flex;
+		width: 100%;
+		height: 100vh;
+		height: 100dvh;
+		min-height: 420px;
+		overflow: hidden;
+		background: #081223;
+		color: #e8f3ff;
+		font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+	}
+
+	.graph-sidebar {
+		position: relative;
+		z-index: 3;
+		display: flex;
+		flex: 0 0 270px;
+		flex-direction: column;
+		gap: 1.65rem;
+		box-sizing: border-box;
+		width: 270px;
+		min-width: 0;
+		height: 100%;
+		padding: 1.65rem 1.35rem;
+		overflow-y: auto;
+		background: linear-gradient(180deg, #101e32, #081222);
+		border-right: 1px solid rgba(149, 205, 244, 0.2);
+	}
+
+	.graph-sidebar__header {
+		position: relative;
+		padding-bottom: 1.3rem;
+		border-bottom: 1px solid rgba(153, 207, 247, 0.14);
+	}
+
+	.graph-eyebrow {
+		margin: 0 0 1rem;
+		color: #8fdcff;
+		font-size: 0.63rem;
+		letter-spacing: 0.15em;
+		font-weight: 700;
+	}
+
+	.graph-sidebar h1 {
+		font-family: "Iowan Old Style", "Baskerville", Georgia, serif;
+		font-size: 2.2rem;
+		letter-spacing: -0.045em;
+		line-height: 1.05;
+		font-weight: 400;
+		margin: 0;
+	}
+
+	.graph-sidebar__header > p:last-of-type {
+		color: #9db1c5;
+		font-size: 0.82rem;
+		line-height: 1.65;
+		margin: 1rem 0 0;
+	}
+
+	.graph-control {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.graph-control__label {
+		color: #b8d3e6;
+		font-size: 0.76rem;
+		font-weight: 650;
+	}
+
+	.graph-mode-switch {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.4rem;
+	}
+
+	.graph-mode-switch button,
+	.graph-reset {
+		cursor: pointer;
+		padding: 0.75rem 0.8rem;
+		background: rgba(18, 43, 68, 0.9);
+		color: #b9ccdc;
+		border: 1px solid rgba(145, 215, 255, 0.2);
+		font: inherit;
+		font-size: 0.8rem;
+	}
+
+	.graph-mode-switch button.active {
+		background: rgba(95, 184, 240, 0.18);
+		color: #f1faff;
+		border-color: rgba(145, 215, 255, 0.55);
+	}
+
+	.graph-mode-switch button:hover,
+	.graph-reset:hover {
+		background: rgba(95, 184, 240, 0.15);
+	}
+
+	.graph-range__value {
+		font-size: 0.78rem;
+		color: #8fdcff;
+	}
+
+	.graph-range {
+		width: 100%;
+		accent-color: #8fdcff;
+		cursor: pointer;
+	}
+
+	.graph-control select {
+		box-sizing: border-box;
+		width: 100%;
+		padding: 0.75rem 2rem 0.75rem 0.8rem;
+		border: 1px solid rgba(145, 215, 255, 0.23);
+		border-radius: 3px;
+		background: #15273e;
+		color: #e8f3ff;
+		font: inherit;
+		font-size: 0.83rem;
+	}
+
+	.graph-reset {
+		margin-top: 0.15rem;
+		border-radius: 3px;
+		color: #d5eaff;
+	}
+
+	.graph-sidebar__foot {
+		color: #8097ac;
+		font-size: 0.72rem;
+		line-height: 1.7;
+		margin: auto 0 0;
+	}
+
+	.graph-stage {
+		position: relative;
+		flex: 1 1 auto;
+		min-width: 0;
+		min-height: 0;
+		height: 100%;
+		overflow: hidden;
+		background: #f8fafc;
+	}
+
+	.graph-canvas {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		min-width: 0;
+	}
+
+	.graph-tooltip {
+		position: absolute;
+		z-index: 5;
+		pointer-events: none;
+		max-width: min(270px, 75%);
+		padding: 0.8rem 0.95rem;
+		white-space: pre-line;
+		color: white;
+		background: rgba(7, 17, 33, 0.93);
+		border-radius: 4px;
+		font-size: 0.74rem;
+		line-height: 1.5;
+		box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+	}
+
+	.graph-tooltip[hidden] {
+		display: none;
+	}
+
+	.graph-menu,
+	.graph-sidebar__close,
+	.graph-scrim {
+		display: none;
+	}
+
+	@media (max-width: 700px) {
+		.graph-sidebar {
+			position: absolute;
+			top: 0;
+			left: 0;
+			bottom: 0;
+			width: min(83vw, 295px);
+			height: 100%;
+			flex-basis: auto;
+			transform: translateX(-105%);
+			transition: transform 180ms ease;
+			box-shadow: 20px 0 60px rgba(0, 0, 0, 0.12);
+			z-index: 10;
+		}
+
+		.graph-sidebar.graph-sidebar--open {
+			transform: translateX(0);
+		}
+
+		.graph-sidebar__close {
+			display: block;
+			position: absolute;
+			top: -0.3rem;
+			right: -0.25rem;
+			background: transparent;
+			border: 0;
+			color: #eaf6ff;
+			font-size: 1.25rem;
+			cursor: pointer;
+			padding: 0.4rem;
+		}
+
+		.graph-menu {
+			position: absolute;
+			top: 1rem;
+			left: 1rem;
+			z-index: 7;
+			display: flex;
+			align-items: center;
+			gap: 0.6rem;
+			padding: 0.75rem 1rem;
+			color: #eaf6ff;
+			background: rgba(13, 30, 51, 0.91);
+			border: 1px solid rgba(145, 215, 255, 0.45);
+			border-radius: 3px;
+			font: inherit;
+			font-size: 0.8rem;
+			cursor: pointer;
+		}
+
+		.graph-scrim {
+			display: block;
+			position: absolute;
+			inset: 0;
+			z-index: 8;
+			width: 100%;
+			height: 100%;
+			border: 0;
+			background: rgba(3, 12, 23, 0.53);
+			cursor: pointer;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.graph-sidebar {
+			transition: none;
+		}
+	}
+</style>
