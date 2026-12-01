@@ -77,9 +77,10 @@ export const journey: JourneyNode[] = [
 		id: 'creator-detour',
 		year: '2025',
 		title: 'The Creator Detour',
-		summary: 'Ten views became thousands, then a million. For a while, YouTube looked like a completely different future.',
+		summary: 'From twenty views to millions, Fake Moon lore theories, 4 AM uploads, and a creator life I still miss.',
 		side: 'right',
-		tone: 'experiment'
+		tone: 'experiment',
+		expandable: true
 	},
 	{
 		id: 'crossroad',
