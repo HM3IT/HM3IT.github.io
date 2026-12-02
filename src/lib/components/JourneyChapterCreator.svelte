@@ -330,9 +330,10 @@
 				<figcaption>Kuro Hein's lifetime analytics, saved in late November 2026. Most of the views came from Shorts.</figcaption>
 			</figure>
 		</div>
-		<p class="creator-reference-link">
-			The Google letter is a real memory too. I kept the photo private here because its envelope has my mailing address.
-		</p>
+		<figure class="story-photo creator-google-letter">
+			<img src={base + '/youtube-google-letter.jpg'} alt="The first physical Google letter I received for my YouTube channel, with the street address obscured" loading="lazy" />
+			<figcaption>My first physical letter from Google. Suddenly the channel felt real. :&gt;</figcaption>
+		</figure>
 	</section>
 
 	<section class="creator-section creator-ending">
