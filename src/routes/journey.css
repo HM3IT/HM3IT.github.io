@@ -3054,6 +3054,15 @@ main {
 	margin: 0;
 }
 
+.creator-google-letter {
+	width: min(100%, 34rem);
+	margin: 5rem auto 0;
+}
+
+.creator-google-letter img {
+	border: 1px solid rgba(145, 215, 255, 0.13);
+}
+
 .creator-ending {
 	max-width: 770px;
 	padding-top: 11rem;
