@@ -88,7 +88,8 @@ export const journey: JourneyNode[] = [
 		title: 'The Crossroad',
 		summary: 'Content creator or engineer? I could not keep doing both without something breaking.',
 		side: 'left',
-		tone: 'reflection'
+		tone: 'reflection',
+		expandable: true
 	},
 	{
 		id: 'technical-lead',
