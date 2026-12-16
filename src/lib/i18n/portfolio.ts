@@ -1,10 +1,10 @@
 import { writable } from 'svelte/store';
 
 export type PortfolioLanguage = 'en' | 'my' | 'zh-CN';
-export const portfolioLanguage = writable<PortfolioLanguage>('en');
+export const portfolioLanguage = writable<PortfolioLanguage>('my');
 export const languageOptions: { value: PortfolioLanguage; label: string }[] = [
-	{ value: 'en', label: 'English' },
 	{ value: 'my', label: 'မြန်မာ' },
+	{ value: 'en', label: 'English' },
 	{ value: 'zh-CN', label: '简体中文' }
 ];
 
