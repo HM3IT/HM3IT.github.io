@@ -564,3 +564,32 @@ to {opacity:1;transform:translateY(0)}
  .chapter-mono .mono-motion { padding: 6px; }
  .chapter-mono .mono-hero-bottom .mono-micro { font-size: 8px; }
 }
+
+/* Home is a full-width MONO surface; the celestial archive retains its own
+   background. Avoid a scrolling ancestor around the pinned exhibits. */
+html:has(.mono-home) { background: #e8e8e5; }
+body:has(.mono-home) { background: #e8e8e5; color: #171819; overflow-x: clip; }
+body:has(.mono-home)::before, body:has(.mono-home)::after { display: none; }
+.chapter-mono.mono-home { width: 100%; min-height: 100svh; }
+.chapter-mono.mono-home .mono-top { z-index: 100; }
+.chapter-mono.mono-home .mono-nav { gap: clamp(12px, 2vw, 28px); }
+.chapter-mono.mono-home .mono-nav > a { color: #626467; }
+.chapter-mono.mono-home .mono-hero-copy h1 { font-size: clamp(70px, 10.8vw, 174px); }
+.chapter-mono.mono-home .mono-slab.mono-s1 strong { font-size: clamp(44px, 7.2vw, 104px); }
+.chapter-mono.mono-home .mono-future-card { width: clamp(270px, 38vw, 490px); }
+.chapter-mono.mono-home a:focus-visible { outline-color: #555; }
+/* Route entry uses opacity only, so sticky positioning remains viewport based. */
+@media (prefers-reduced-motion: no-preference) {
+ .mono-home, .journey-archive { animation: h3inRouteIn 240ms ease-out both; }
+ @keyframes h3inRouteIn { from { opacity: .65; } to { opacity: 1; } }
+}
+@media (max-width: 800px) {
+ .chapter-mono.mono-home .mono-nav > a { display: none; }
+ .chapter-mono.mono-home .mono-nav { gap: 10px; }
+ .chapter-mono.mono-home .mono-hero-copy h1 { font-size: clamp(56px, 13vw, 98px); }
+ .chapter-mono.mono-home .mono-slab.mono-s1 strong { font-size: 48px; }
+ .chapter-mono.mono-home .mono-future-card { width: 78vw; }
+}
+@media (max-width: 380px) {
+ .chapter-mono.mono-home .mono-brand > span { display: none; }
+}
