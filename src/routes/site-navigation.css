@@ -41,6 +41,8 @@ body { overflow-x: clip; }
 	background: rgba(32,35,40,.96);
 	transition-duration: 220ms;
 }
+/* Keep the new route's initial scroll position deterministic during the swap. */
+html:has(.route-curtain.covered), html:has(.site-shell.motion-disabled) { scroll-behavior: auto; }
 /* A translucent graphite curtain also works without backdrop-filter. */
 @supports not (backdrop-filter: blur(12px)) {
 	.route-curtain { background: #202328; }
