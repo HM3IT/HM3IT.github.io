@@ -68,7 +68,7 @@
 
 <section class="portfolio-projects mono-pad" id="mono-projects" aria-labelledby="portfolio-project-title">
 	<div class="project-heading">
-		<div><div class="mono-eyebrow">{translate($portfolioLanguage, "04 / Selected work")}</div><h2 id="portfolio-project-title">{#if $portfolioLanguage !== 'zh-CN'}Ideas into<br />systems.{:else}{translate($portfolioLanguage, "Ideas into systems.")}{/if}</h2></div>
+		<div><div class="mono-eyebrow">{translate($portfolioLanguage, "04 / Selected work")}</div><h2 id="portfolio-project-title">Ideas into<br />systems.</h2></div>
 		<p>{translate($portfolioLanguage, "A selection of software, AI and web projects. Explore the exhibits to see the problems, my contributions and available demos.")}</p>
 	</div>
 	<div class="project-exhibit">
@@ -103,7 +103,7 @@
 					{:else if project.image}
 						<img class="project-image" src={base + project.image} alt={translate($portfolioLanguage, project.alt || project.title)} loading="lazy" decoding="async" />
 					{:else}
-						<div class="concept archive-concept"><small>H3IN / ARCHIVE</small><strong>{#if $portfolioLanguage !== 'zh-CN'}Not every year<br />moves forward.{:else}{translate($portfolioLanguage, "Not every year moves forward.")}{/if}</strong><div class="archive-line"></div><div class="preview-note">{translate($portfolioLanguage, "Interactive timeline · open Journey")}</div></div>
+						<div class="concept archive-concept"><small>H3IN / ARCHIVE</small><strong>Not every year<br />moves forward.</strong><div class="archive-line"></div><div class="preview-note">{translate($portfolioLanguage, "Interactive timeline · open Journey")}</div></div>
 					{/if}
 				</div>
 			</div>
