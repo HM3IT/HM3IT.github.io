@@ -4,6 +4,8 @@
 	import { beforeNavigate, afterNavigate, goto } from '$app/navigation';
 	import SiteNavigation from '$lib/components/SiteNavigation.svelte';
 	import { motionOverride } from '$lib/stores/siteMotion';
+	import { portfolioLanguage, isPortfolioLanguage } from '$lib/i18n/portfolio';
+	import { browser } from '$app/environment';
 	import './journey.css';
 	import './site-navigation.css';
 
@@ -27,6 +29,8 @@
 	$: active = $page.route.id === '/journey' ? 'journey' : 'home';
 	$: showNavigation = $page.route.id === '/' || $page.route.id === '/journey';
 	$: motionDisabled = $motionOverride ?? systemReduced;
+	$: pageLanguage = active === 'home' && showNavigation ? $portfolioLanguage : 'en';
+	$: if (browser) document.documentElement.lang = pageLanguage;
 
 	function toggleMotion() {
 		motionOverride.set(!motionDisabled);
@@ -109,6 +113,13 @@
 	});
 
 	onMount(() => {
+		try {
+			const saved = localStorage.getItem('h3in-portfolio-language');
+			if (isPortfolioLanguage(saved)) portfolioLanguage.set(saved);
+		} catch { /* Storage may be unavailable in private browsing. */ }
+		const stopLanguage = portfolioLanguage.subscribe(value => {
+			try { localStorage.setItem('h3in-portfolio-language', value); } catch { /* optional storage */ }
+		});
 		const media = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const updatePreference = () => { systemReduced = media.matches; };
 		updatePreference();
@@ -119,6 +130,7 @@
 		observer?.observe(document.documentElement);
 		measureProgress();
 		return () => {
+			stopLanguage();
 			media.removeEventListener('change', updatePreference);
 			window.removeEventListener('scroll', scheduleProgress);
 			window.removeEventListener('resize', scheduleProgress);
@@ -135,7 +147,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 </svelte:head>
 
-<div class="site-shell" class:motion-disabled={motionDisabled}>
+<div class="site-shell" lang={pageLanguage} class:motion-disabled={motionDisabled}>
 	{#if showNavigation}
 		<SiteNavigation {active} reduced={motionDisabled} {progress} {toggleMotion} />
 	{/if}
