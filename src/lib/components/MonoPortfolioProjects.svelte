@@ -4,7 +4,7 @@
 
 	type Project = {
 		title: string; category: string; description: string; contribution: string;
-		tags: string[]; kind: 'graph' | 'image' | 'soap' | 'claim';
+		tags: string[]; kind: 'graph' | 'image' | 'claim';
 		image?: string; alt?: string; link?: string; linkLabel?: string;
 	};
 	const projects: Project[] = [
@@ -21,7 +21,7 @@
 		{ title: 'EZMednote — SOAP Report', category: 'Healthcare technology / 2023',
 			description: 'A hackathon application that helps turn consultation audio into structured medical notes using the Subjective, Objective, Assessment and Plan format.',
 			contribution: 'Full-stack application development in a four-person team. The team lead handled AI and report generation.',
-			tags: ['Full-stack', 'Medical documentation', 'SOAP'], kind: 'soap' },
+			tags: ['Full-stack', 'Medical documentation', 'SOAP'], kind: 'image', image: '/images/journey/2023/hexcode-first-work.png', alt: 'Original EZMednote application screenshot showing a consultation transcript and SOAP report' },
 		{ title: 'Keyboard E-commerce', category: 'Web development / University project',
 			description: 'A mechanical keyboard e-commerce website, combining an interest in keyboards with web development.',
 			contribution: 'Built a university web project with a product catalog and storefront.',
@@ -95,12 +95,6 @@
 								<div class="preview-note">Concept preview · open the real 2D/3D demo</div>
 							</div>
 						{/if}
-					{:else if project.kind === 'soap'}
-						<div class="concept soap-concept">
-							<div class="soap-source"><small>CONSULTATION AUDIO</small><div class="wave" aria-hidden="true">{#each Array.from({length: 22}, (_, i) => 12 + ((i * 19) % 37)) as height}<i style:height={height + 'px'}></i>{/each}</div><span>Transcript → structured report</span></div>
-							<div class="soap-sheet"><small>SOAP / STRUCTURE</small>{#each ['Subjective','Objective','Assessment','Plan'] as label}<div><b>{label}</b><i></i><i></i></div>{/each}</div>
-							<div class="preview-note">Illustrative report layout · no patient data</div>
-						</div>
 					{:else if project.kind === 'claim'}
 						<div class="concept claim-concept">
 							<span>EVIDENCE + POLICY</span><b>↓</b><strong>Assessment</strong><b>↓</b><div><span>Approve</span><span>More info</span><span>Decline</span></div><div class="preview-note">Conceptual workflow · no client data</div>
@@ -145,18 +139,13 @@
 	.concept { position: relative; min-height: 245px; height: clamp(245px, 32vw, 410px); background: #17191b; display: grid; place-items: center; padding: 24px 18px 42px; }
 	.graph-concept svg { width: 100%; height: 100%; max-height: 300px; }
 	.preview-note { position: absolute; bottom: 10px; left: 14px; right: 14px; color: #bfc3c5; font: 10px/1.4 monospace; text-align: center; }
-	.soap-concept { grid-template-columns: 1fr 1fr; gap: 15px; align-items: stretch; }
-	.soap-source,.soap-sheet { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: clamp(10px, 2vw, 20px); background: #303336; }
-	.soap-source { justify-content: center; }
-	.soap-source small,.soap-sheet small { font: 10px monospace; }
-	.soap-source span { font-size: 12px; color: #d2d4d4; }
-	.wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 60px; overflow: hidden; }
-	.wave i { flex: 1; max-width: 4px; background: #a8adb1; border-radius: 2px; }
-	.soap-sheet { background: #efefec; color: #171819; justify-content: center; gap: 8px; }
-	.soap-sheet div { border-top: 1px solid #b6b8b8; padding-top: 5px; }
-	.soap-sheet b { font-size: 10px; }
-	.soap-sheet i { display: block; height: 3px; width: 90%; background: #b6b8b8; margin-top: 4px; }
-	.soap-sheet i:last-child { width: 65%; }
+
+
+
+
+
+
+
 	.claim-concept { align-content: center; gap: 9px; font: 12px monospace; }
 	.claim-concept strong { font-size: 22px; border: 1px solid #a8adb1; padding: 10px 20px; }
 	.claim-concept > div:not(.preview-note) { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
@@ -173,7 +162,7 @@
 	.project-tags span { border: 1px solid #a8adb1; padding: 6px 9px; font: 11px monospace; }
 	.project-actions a,.project-actions button { font-size: 13px; padding: 10px 14px; border: 1px solid #414549; background: #303336; color: white; text-decoration: none; }
 	.project-actions a:hover,.project-actions button:hover { background: #55595b; }
-	@media(max-width:800px) { .project-heading,.project-exhibit { grid-template-columns: 1fr; gap: 20px; } .project-index { grid-template-columns: repeat(2,minmax(0,1fr)); } .project-index button { padding: 10px 7px; font-size: 12px; grid-template-columns: 17px 1fr auto; gap: 5px; } .soap-concept { padding-inline: 10px; gap: 8px; } }
+	@media(max-width:800px) { .project-heading,.project-exhibit { grid-template-columns: 1fr; gap: 20px; } .project-index { grid-template-columns: repeat(2,minmax(0,1fr)); } .project-index button { padding: 10px 7px; font-size: 12px; grid-template-columns: 17px 1fr auto; gap: 5px; } }
 	@media(prefers-reduced-motion:reduce) { .project-device { transform: none; transition: none; } }
 	:global(.mono-reduced) .project-device { transform: none; transition: none; }
 </style>
