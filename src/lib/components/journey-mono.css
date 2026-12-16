@@ -642,46 +642,41 @@ body:has(.mono-home)::before, body:has(.mono-home)::after { display: none; }
 
 /* Native-script typography is scoped to MONO, never the English archive.
    Use locally available Unicode fonts; no external font service is required. */
-.chapter-mono.mono-home[lang="my"] {
- --portfolio-script-font: "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu", "Padauk", sans-serif;
- font-family: var(--portfolio-script-font);
-}
+
 .chapter-mono.mono-home[lang="zh-CN"] {
  --portfolio-script-font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "WenQuanYi Micro Hei", sans-serif;
  font-family: var(--portfolio-script-font);
 }
-.chapter-mono.mono-home:is([lang="my"],[lang="zh-CN"]) :is(h1,h2,h3,p,button,a,.mono-micro,.mono-eyebrow,.mono-node,.mono-terminal-title,.mono-status,.mono-screen-footer,.mono-screenbar,.mono-short-copy,.mono-short-copy b,.mono-short-copy span,.mono-short-meta,.mono-editor-panel header,.project-tags span,.device-top,.preview-note,.portfolio-skill-tags span,.mono-slab small,.archive-concept strong) {
+.chapter-mono.mono-home[lang="zh-CN"] :is(h1,h2,h3,p,button,a,.mono-micro,.mono-eyebrow,.mono-node,.mono-terminal-title,.mono-status,.mono-screen-footer,.mono-screenbar,.mono-short-copy,.mono-short-copy b,.mono-short-copy span,.mono-short-meta,.mono-editor-panel header,.project-tags span,.device-top,.preview-note,.portfolio-skill-tags span,.mono-slab small,.archive-concept strong) {
  font-family: var(--portfolio-script-font);
  letter-spacing: 0;
  text-transform: none;
  overflow-wrap: anywhere;
 }
-.chapter-mono.mono-home[lang="my"] :is(h1,h2,h3) { line-height: 1.52; }
-.chapter-mono.mono-home[lang="my"] p { line-height: 1.95; }
-.chapter-mono.mono-home[lang="my"] :is(.mono-micro,.mono-eyebrow) { line-height: 1.9; }
-.chapter-mono.mono-home[lang="my"] .mono-hero-copy h1 { font-size: clamp(36px,5.7vw,91px); max-width: 13em; }
 .chapter-mono.mono-home[lang="zh-CN"] .mono-hero-copy h1 { font-size: clamp(58px,8.5vw,140px); line-height: 1.18; }
-.chapter-mono.mono-home[lang="my"] :is(.mono-story h2,.portfolio-achievements h2,.project-heading h2,.mono-lead-intro h2,.mono-future-head h2,.mono-chapter-break h2) { font-size: clamp(26px,4.1vw,64px); line-height: 1.5; }
 .chapter-mono.mono-home[lang="zh-CN"] :is(.mono-story h2,.portfolio-achievements h2,.project-heading h2,.mono-lead-intro h2,.mono-future-head h2,.mono-chapter-break h2) { font-size: clamp(34px,5.4vw,84px); line-height: 1.2; }
-.chapter-mono.mono-home:is([lang="my"],[lang="zh-CN"]) :is(.mono-story p,.mono-hero-copy p,.mono-future-card p,.mono-lead-card h3,.mono-closing h2) { max-width: none; }
-.chapter-mono.mono-home[lang="my"] :is(.mono-lead-card h3,.mono-future-card h3,.portfolio-award h3,.project-info h3) { font-size: clamp(20px,2.5vw,39px); line-height: 1.5; }
-.chapter-mono.mono-home[lang="my"] .mono-closing h2 { font-size: clamp(32px,5vw,78px); }
-.chapter-mono.mono-home[lang="my"] .mono-future-card { height: auto; min-height: 330px; }
-.chapter-mono.mono-home[lang="my"] .mono-short-copy b { font-size: clamp(12px,1.5vw,22px); line-height: 1.6; }
-.chapter-mono.mono-home[lang="my"] .mono-creator-metric .mono-micro { max-width: 190px; }
-.chapter-mono.mono-home:is([lang="my"],[lang="zh-CN"]) .project-index button { min-width: 0; }
-.chapter-mono.mono-home:is([lang="my"],[lang="zh-CN"]) .project-index button span { overflow-wrap: anywhere; }
+.chapter-mono.mono-home[lang="zh-CN"] :is(.mono-story p,.mono-hero-copy p,.mono-future-card p,.mono-lead-card h3,.mono-closing h2) { max-width: none; }
+.chapter-mono.mono-home[lang="zh-CN"] .project-index button { min-width: 0; }
+.chapter-mono.mono-home[lang="zh-CN"] .project-index button span { overflow-wrap: anywhere; }
 @media (max-width: 800px) {
- .chapter-mono.mono-home[lang="my"] .mono-hero-copy h1 { font-size: clamp(31px,7vw,56px); }
- .chapter-mono.mono-home[lang="my"] .mono-hero { padding-bottom: 110px; }
- .chapter-mono.mono-home[lang="my"] .mono-story p { font-size: 13px; line-height: 1.75; }
- .chapter-mono.mono-home[lang="my"] .mono-story h2 { font-size: clamp(25px,5.6vw,42px); margin-bottom: 9px; }
- .chapter-mono.mono-home[lang="my"] .mono-exhibit .mono-sticky { padding-top: 23px; }
- .chapter-mono.mono-home[lang="my"] .mono-future-card { min-height: 300px; padding: 18px; }
- .chapter-mono.mono-home[lang="my"] .mono-hero-bottom .mono-micro { font-size: 8px; }
  .chapter-mono.mono-home[lang="zh-CN"] .mono-story h2 { font-size: clamp(32px,8vw,56px); }
 }
+
+
+/* MyanEnglish retains the original MONO display typography and line breaks.
+   Only mixed-script prose needs extra leading and Myanmar glyph fallbacks. */
+.chapter-mono.mono-home[lang="my"] p {
+ font-family: Arial, Helvetica, "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu", Padauk, sans-serif;
+ line-height: 1.85;
+ letter-spacing: normal;
+ overflow-wrap: anywhere;
+}
+.chapter-mono.mono-home[lang="my"] .mono-story p,
+.chapter-mono.mono-home[lang="my"] .mono-hero-copy p { max-width: 43ch; }
+.chapter-mono.mono-home[lang="my"] .mono-future-card p { max-width: none; }
+@media (max-width: 800px) {
+ .chapter-mono.mono-home[lang="my"] .mono-story p { font-size: 13px; line-height: 1.65; }
+}
 @media (max-height: 680px) and (max-width: 800px) {
- .chapter-mono.mono-home[lang="my"] .mono-story h2 { font-size: 23px; }
- .chapter-mono.mono-home[lang="my"] .mono-story p { font-size: 12px; line-height: 1.65; }
+ .chapter-mono.mono-home[lang="my"] .mono-story p { font-size: 12px; line-height: 1.6; }
 }
