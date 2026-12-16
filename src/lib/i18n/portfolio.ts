@@ -11,7 +11,7 @@ export const languageOptions: { value: PortfolioLanguage; label: string }[] = [
 // English source strings are stable keys. Native-language drafts can be reviewed here.
 const translations: Record<string, [string, string]> = {
   "Home": [
-    "ပင်မစာမျက်နှာ",
+    "ပင်မ",
     "首页"
   ],
   "Journey": [
