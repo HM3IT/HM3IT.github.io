@@ -97,7 +97,8 @@ export const journey: JourneyNode[] = [
 		title: 'Technical Lead',
 		summary: 'AI, insurance, a hackathon, production systems, and suddenly being responsible for more than my own code.',
 		side: 'right',
-		tone: 'achievement'
+		tone: 'achievement',
+		expandable: true
 	},
 	{
 		id: 'why-this-exists',
