@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { onMount } from 'svelte';
+	import { portfolioLanguage, translate } from '$lib/i18n/portfolio';
 
 	type Project = {
 		title: string; category: string; description: string; contribution: string;
@@ -67,53 +68,53 @@
 
 <section class="portfolio-projects mono-pad" id="mono-projects" aria-labelledby="portfolio-project-title">
 	<div class="project-heading">
-		<div><div class="mono-eyebrow">04 / Selected work</div><h2 id="portfolio-project-title">Ideas into<br />systems.</h2></div>
-		<p>A selection of software, AI and web projects. Explore the exhibits to see the problems, my contributions and available demos.</p>
+		<div><div class="mono-eyebrow">{translate($portfolioLanguage, "04 / Selected work")}</div><h2 id="portfolio-project-title">{#if $portfolioLanguage === 'en'}Ideas into<br />systems.{:else}{translate($portfolioLanguage, "Ideas into systems.")}{/if}</h2></div>
+		<p>{translate($portfolioLanguage, "A selection of software, AI and web projects. Explore the exhibits to see the problems, my contributions and available demos.")}</p>
 	</div>
 	<div class="project-exhibit">
-		<div class="project-index" aria-label="Select a project">
+		<div class="project-index" aria-label={translate($portfolioLanguage, "Select a project")}>
 			{#each projects as item, i}
 				<button type="button" class:chosen={active === i} aria-pressed={active === i} aria-controls="portfolio-project-detail" on:click={() => select(i)}>
-					<small>{String(i + 1).padStart(2, '0')}</small><span>{item.title}</span><span aria-hidden="true">↗</span>
+					<small>{String(i + 1).padStart(2, '0')}</small><span>{translate($portfolioLanguage, item.title)}</span><span aria-hidden="true">↗</span>
 				</button>
 			{/each}
 		</div>
 		<div class="project-detail" id="portfolio-project-detail">
-			<div class="project-preview" role="group" aria-label="Project preview" on:pointermove={move} on:pointerleave={() => { tiltX = 0; tiltY = 0; }}>
+			<div class="project-preview" role="group" aria-label={translate($portfolioLanguage, "Project preview")} on:pointermove={move} on:pointerleave={() => { tiltX = 0; tiltY = 0; }}>
 				<div class="project-device" style:--tilt-x={tiltX + 'deg'} style:--tilt-y={tiltY + 'deg'}>
-					<div class="device-top"><span>● ● ●</span><span>PROJECT / {String(active + 1).padStart(2,'0')}</span><span>H3IN</span></div>
+					<div class="device-top"><span>● ● ●</span><span>{translate($portfolioLanguage, "PROJECT")} / {String(active + 1).padStart(2,'0')}</span><span>H3IN</span></div>
 					{#if project.kind === 'graph'}
 						{#if loadedGraph}
-							<iframe title="Interactive Complaint Plotter" src={base + '/projects/graph'} loading="lazy"></iframe>
+							<iframe title={translate($portfolioLanguage, "Interactive Complaint Plotter")} src={base + '/projects/graph'} loading="lazy"></iframe>
 						{:else}
 							<div class="concept graph-concept">
-								<svg viewBox="0 0 360 240" role="img" aria-label="Illustrative clustered complaint data, not real records">
+								<svg viewBox="0 0 360 240" role="img" aria-label={translate($portfolioLanguage, "Illustrative clustered complaint data, not real records")}>
 									<defs><pattern id="portfolio-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#35393b" stroke-width=".7"/></pattern></defs>
 									<rect width="360" height="240" fill="url(#portfolio-grid)"/>
 									{#each dots as dot}<circle cx={dot.x} cy={dot.y} r={dot.r} fill={dot.fill} opacity=".88"/>{/each}
 								</svg>
-								<div class="preview-note">Concept preview · open the real 2D/3D demo</div>
+								<div class="preview-note">{translate($portfolioLanguage, "Concept preview · open the real 2D/3D demo")}</div>
 							</div>
 						{/if}
 					{:else if project.kind === 'claim'}
 						<div class="concept claim-concept">
-							<span>EVIDENCE + POLICY</span><b>↓</b><strong>Assessment</strong><b>↓</b><div><span>Approve</span><span>More info</span><span>Decline</span></div><div class="preview-note">Conceptual workflow · no client data</div>
+							<span>{translate($portfolioLanguage, "EVIDENCE + POLICY")}</span><b>↓</b><strong>{translate($portfolioLanguage, "Assessment")}</strong><b>↓</b><div><span>{translate($portfolioLanguage, "Approve")}</span><span>{translate($portfolioLanguage, "More info")}</span><span>{translate($portfolioLanguage, "Decline")}</span></div><div class="preview-note">{translate($portfolioLanguage, "Conceptual workflow · no client data")}</div>
 						</div>
 					{:else if project.image}
-						<img class="project-image" src={base + project.image} alt={project.alt || project.title} loading="lazy" decoding="async" />
+						<img class="project-image" src={base + project.image} alt={translate($portfolioLanguage, project.alt || project.title)} loading="lazy" decoding="async" />
 					{:else}
-						<div class="concept archive-concept"><small>H3IN / ARCHIVE</small><strong>Not every year<br />moves forward.</strong><div class="archive-line"></div><div class="preview-note">Interactive timeline · open Journey</div></div>
+						<div class="concept archive-concept"><small>H3IN / ARCHIVE</small><strong>{#if $portfolioLanguage === 'en'}Not every year<br />moves forward.{:else}{translate($portfolioLanguage, "Not every year moves forward.")}{/if}</strong><div class="archive-line"></div><div class="preview-note">{translate($portfolioLanguage, "Interactive timeline · open Journey")}</div></div>
 					{/if}
 				</div>
 			</div>
 			<div class="project-info" aria-live="polite">
-				<div class="mono-micro">{project.category}</div>
-				<h3>{project.title}</h3><p>{project.description}</p>
-				<p class="contribution"><strong>My contribution.</strong> {project.contribution}</p>
-				<div class="project-tags">{#each project.tags as tag}<span>{tag}</span>{/each}</div>
+				<div class="mono-micro">{translate($portfolioLanguage, project.category)}</div>
+				<h3>{translate($portfolioLanguage, project.title)}</h3><p>{translate($portfolioLanguage, project.description)}</p>
+				<p class="contribution"><strong>{translate($portfolioLanguage, "My contribution.")}</strong> {translate($portfolioLanguage, project.contribution)}</p>
+				<div class="project-tags">{#each project.tags as tag}<span>{translate($portfolioLanguage, tag)}</span>{/each}</div>
 				<div class="project-actions">
-					{#if project.kind === 'graph'}<button type="button" aria-pressed={loadedGraph} on:click={() => { loadedGraph = !loadedGraph; tiltX = tiltY = 0; }}>{loadedGraph ? 'Close embedded demo ↑' : 'Load interactive demo ↓'}</button>{/if}
-					{#if project.link}<a href={project.link} target={project.link.startsWith('https:') || project.kind === 'graph' ? '_blank' : undefined} rel="noopener noreferrer">{project.linkLabel} ↗</a>{/if}
+					{#if project.kind === 'graph'}<button type="button" aria-pressed={loadedGraph} on:click={() => { loadedGraph = !loadedGraph; tiltX = tiltY = 0; }}>{translate($portfolioLanguage, loadedGraph ? 'Close embedded demo ↑' : 'Load interactive demo ↓')}</button>{/if}
+					{#if project.link}<a href={project.link} target={project.link.startsWith('https:') || project.kind === 'graph' ? '_blank' : undefined} rel="noopener noreferrer">{translate($portfolioLanguage, project.linkLabel ?? '')} ↗</a>{/if}
 				</div>
 			</div>
 		</div>
