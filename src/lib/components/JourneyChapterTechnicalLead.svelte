@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import SiteTabs from './SiteTabs.svelte';
+	import MonoPortfolioProjects from './MonoPortfolioProjects.svelte';
 
 	export let home = false;
 	import './journey-mono.css';
@@ -12,6 +13,11 @@
 		['THE CREATIVE PROCESS', '40–90s', 'A short video', 'Every frame matters.', 'CREATOR ARCHIVE'],
 		['OCT 24, 2025', '1.17M', 'Views on one Short', 'One more upload.', 'VIDEO MILESTONE'],
 		['STILL DREAMING', 'Every week', 'Thinking of returning', 'Not the end.', 'WHAT COMES NEXT']
+	];
+	const portfolioCreatorData = [
+		['SAVED CHANNEL ANALYTICS', '52.3M', 'Lifetime channel views', 'Stories worth sharing.', 'KURO HEIN / NOV 2026'],
+		['SAVED CHANNEL ANALYTICS', '14,789', 'Subscribers', 'One frame at a time.', 'KURO HEIN / NOV 2026'],
+		['VIRAL SHORT / JULY 2025', '2.3M', 'Views on one Short', 'Every frame matters.', 'VIDEO MILESTONE']
 	];
 	const clamp = (x: number) => Math.max(0, Math.min(1, x));
 	const mix = (a: number, b: number, p: number) => a + (b - a) * p;
@@ -57,7 +63,7 @@
 				qa('.screen-stage', o.el).forEach((n, j) => n.classList.toggle('mono-active', j === i));
 				q('#tech-label').textContent = ['01 / INPUTS', '02 / BUSINESS RULES', '03 / EVALUATION'][i];
 			} else {
-				const d = creatorData[i];
+				const d = (home ? portfolioCreatorData : creatorData)[i];
 				['creator-kicker', 'creator-value', 'creator-sub', 'short-title', 'short-note'].forEach((id, j) => q('#' + id).textContent = d[j]);
 			}
 		}
@@ -87,8 +93,8 @@
 			const future = q('#future'), gallery = q('.gallery', future), sticky = q('.future-sticky', future);
 			const fp = reduced ? 0 : progress(future, sticky);
 			gallery.style.setProperty('--gallery-x', -fp * Math.max(0, gallery.scrollWidth - sticky.clientWidth) + 'px');
-			const tr = q('.time-track');
-			tr.style.setProperty('--time', String(reduced ? 1 : clamp((window.innerHeight - tr.getBoundingClientRect().top) / Math.min(window.innerHeight * .6, 400))));
+			const tr = root.querySelector<HTMLElement>('.mono-time-track');
+			tr?.style.setProperty('--time', String(reduced ? 1 : clamp((window.innerHeight - tr.getBoundingClientRect().top) / Math.min(window.innerHeight * .6, 400))));
 			const end = q('.closing');
 			end.style.setProperty('--end-y', (reduced ? 0 : clamp((window.innerHeight - end.getBoundingClientRect().top) / window.innerHeight) * -70) + 'px');
 		}
@@ -155,10 +161,11 @@
 	</a>
 	<nav class="mono-nav" aria-label={home ? 'Primary navigation and page sections' : 'Chapter sections'}>
 	{#if home}<SiteTabs active="home" />{/if}
-	<a href="#mono-ai">AI</a>
+	<a href="#mono-ai">{home ? 'Expertise' : 'AI'}</a>
+	{#if home}<a class="portfolio-work-link" href="#mono-projects">Work</a>{/if}
 	<a href="#mono-creator">Creator</a>
-	<a href="#mono-lead">Leadership</a>
-	<a href="#mono-future">Future</a>
+	{#if !home}<a href="#mono-lead">Leadership</a>{/if}
+	<a href="#mono-future">{home ? 'Toolkit' : 'Future'}</a>
 	</nav>
 	<button class="mono-motion" id="mono-motion" aria-pressed="false">Motion: on</button>
 	<div class="mono-progress">
@@ -173,7 +180,8 @@
 	<h1>Beyond<br>my own<br>
 	<span>code.</span>
 	</h1>
-	<p>A developer, a creator, a technical lead. And a person still trying to decide what kind of life to build.</p>
+	<p>{home ? 'Software engineer, AI engineer, technical lead and content creator. I build software, explore applied AI and turn complex ideas into useful digital experiences.' : 'A developer, a creator, a technical lead. And a person still trying to decide what kind of life to build.'}</p>
+	{#if home}<div class="portfolio-hero-links"><a href="#mono-projects">Explore my work ↘</a><a href="https://github.com/HM3IT" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>{/if}
 	</div>
 	<div class="mono-hero-art" aria-hidden="true">
 	<div class="mono-hero-orbit">
@@ -204,18 +212,18 @@
 	<div class="mono-sticky mono-pad">
 	<span class="mono-micro mono-exhibit-index">Exhibit 01 — AI / Engineering</span>
 	<div class="mono-story">
-	<div class="mono-eyebrow">01 / A different kind of engineering</div>
+	<div class="mono-eyebrow">{home ? '01 / Technical expertise' : '01 / A different kind of engineering'}</div>
 	<div class="mono-stage mono-active">
-	<h2>From code<br>to claims.</h2>
-	<p>Six weeks of a hackathon felt like an entire year. I joined as a full-stack developer, then found myself learning how insurance actually works.</p>
+	{#if home}<h2>Engineering<br />with purpose.</h2>{:else}<h2>From code<br>to claims.</h2>{/if}
+	<p>{home ? 'Full-stack software engineering and applied AI, connecting user interfaces, backend systems and real business requirements.' : 'Six weeks of a hackathon felt like an entire year. I joined as a full-stack developer, then found myself learning how insurance actually works.'}</p>
 	</div>
 	<div class="mono-stage">
-	<h2>What is the<br>right answer?</h2>
-	<p>Policy wording could be broad. Before tuning the AI, we had to clarify the intended business rules and understand the evidence.</p>
+	{#if home}<h2>From rules<br />to systems.</h2>{:else}<h2>What is the<br>right answer?</h2>{/if}
+	<p>{home ? 'I translate ambiguous requirements into clear business rules and technical workflows, connecting domain knowledge with software design.' : 'Policy wording could be broad. Before tuning the AI, we had to clarify the intended business rules and understand the evidence.'}</p>
 	</div>
 	<div class="mono-stage">
 	<h2>Test.<br>Learn.<br>Repeat.</h2>
-	<p>Prompt chaining, few-shot examples and directional guidance helped us aim for more consistent outputs. Evaluation was never just about the model.</p>
+	<p>{home ? 'Prompt chaining, few-shot examples, directional guidance and evaluation: practical techniques for improving consistency in AI systems.' : 'Prompt chaining, few-shot examples and directional guidance helped us aim for more consistent outputs. Evaluation was never just about the model.'}</p>
 	</div>
 	<div class="mono-stepper" aria-label="AI story steps">
 	<button class="mono-active" data-step="0" aria-label="Step 1: Hackathon">
@@ -301,19 +309,19 @@
 	</div>
 	</section>
 <section class="mono-chapter-break mono-pad">
-	<div class="mono-eyebrow">The promotion</div>
+	<div class="mono-eyebrow">{home ? 'Technical leadership' : 'The promotion'}</div>
 	<div>
 	<h2>More than writing code.</h2>
-	<p>Our five-person hackathon team grew into a project involving more than twenty people. My boss offered me the Technical Lead role, with a salary increase. The job changed in ways I hadn't anticipated.</p>
+	<p>{home ? 'Technical lead on a multidisciplinary project involving 10+ team members, with responsibilities spanning architecture, requirements, code reviews and delivery.' : "Our five-person hackathon team grew into a project involving more than twenty people. My boss offered me the Technical Lead role, with a salary increase. The job changed in ways I hadn't anticipated."}</p>
 	</div>
 	</section>
 <section class="mono-lead mono-pad" id="mono-lead">
 	<div class="mono-lead-intro">
 	<div>
-	<div class="mono-eyebrow">02 / Responsibilities</div>
-	<h2>Things<br>started piling up.</h2>
+	<div class="mono-eyebrow">{home ? '02 / Leadership experience' : '02 / Responsibilities'}</div>
+	{#if home}<h2>Beyond<br />individual code.</h2>{:else}<h2>Things<br>started piling up.</h2>{/if}
 	</div>
-	<p>It wasn't just about my own code anymore. Scroll through the layers of responsibility.</p>
+	<p>{home ? 'Engineering is also about helping teams build the right systems. Explore the four layers of my technical leadership.' : "It wasn't just about my own code anymore. Scroll through the layers of responsibility."}</p>
 	</div>
 	<div class="mono-lead-stack">
 	<article class="mono-lead-card" style="--i:0;--card:#f2f2ef;--fg:#191b1c">
@@ -329,37 +337,60 @@
 	<article class="mono-lead-card" style="--i:2;--card:#85898b;--fg:#111">
 	<span class="mono-num">03</span>
 	<h3>Lead.</h3>
-	<p>Assign tasks, align people, evaluate results and learn that not everyone works the same way I do.</p>
+	<p>{home ? 'Coordinate tasks, align engineers, review results and support technical delivery.' : 'Assign tasks, align people, evaluate results and learn that not everyone works the same way I do.'}</p>
 	</article>
 	<article class="mono-lead-card" style="--i:3;--card:#303336;--fg:#eee">
 	<span class="mono-num">04</span>
-	<h3>Carry.</h3>
-	<p>Changing priorities, night meetings, delivery pressure. Sometimes the work followed me even into sleep.</p>
+	<h3>{home ? 'Deliver.' : 'Carry.'}</h3>
+	<p>{home ? 'Manage changing priorities, communicate progress and take ownership of technical decisions.' : 'Changing priorities, night meetings, delivery pressure. Sometimes the work followed me even into sleep.'}</p>
 	</article>
 	</div>
 	</section>
+{#if home}
+	<section class="portfolio-achievements mono-pad" id="mono-achievements">
+		<div class="mono-eyebrow">03 / Selected achievements</div>
+		<h2>Built. Tested.<br />Achieved.</h2>
+		<div class="portfolio-awards">
+			<article class="portfolio-award">
+				<div class="award-visual" aria-hidden="true"><svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M53 22h54v27c0 24-12 38-27 38S53 73 53 49zM53 29H34v18c0 15 12 24 25 24M107 29h19v18c0 15-12 24-25 24M80 87v15M60 103h40v9H60z"/><path d="m80 37 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/></svg></div>
+				<div class="mono-micro">2025 / Claims category</div><h3>Hackathon winner.</h3><p>AgentricAI was announced as the Claims category winner in Zurich's hackathon.</p>
+				<img src={base + '/images/journey/2025/hackathon-award-annocement.png'} alt="Hackathon announcement naming AgentricAI as Claims category winner" loading="lazy" decoding="async" />
+			</article>
+			<article class="portfolio-award">
+				<div class="award-visual" aria-hidden="true"><svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M56 70l-12 41 19-8 10 10 7-27 7 27 10-10 19 8-12-41"/><circle cx="80" cy="50" r="32"/><circle cx="80" cy="50" r="24"/><path d="m80 34 5 10 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z"/></svg></div>
+				<div class="mono-micro">2023 / Diploma showcase</div><h3>Excellence Award.</h3><p>Recognized for my Automatic Room Temperature Regulator project.</p>
+				<img src={base + '/images/journey/2023/execellent-award.jpg'} alt="Archived university Excellence Award envelope" loading="lazy" decoding="async" />
+			</article>
+			<article class="portfolio-award portfolio-award-team">
+				<div class="award-number">10+</div><div class="mono-micro">Project team members</div><h3>Technical leadership.</h3><p>Architecture, code reviews, requirements and delivery across a multidisciplinary team.</p>
+			</article>
+		</div>
+	</section>
+	<MonoPortfolioProjects />
+{:else}
 <section class="mono-quiet mono-pad">
 	<div class="mono-eyebrow">03 / A quiet moment</div>
 	<h2>We won.<span>I didn't really feel anything.</span>
 	</h2>
 	<p>Professionally, I was moving forward. Personally, I was still thinking about the YouTube channel I could no longer keep up with.</p>
 	</section>
+{/if}
 <section id="mono-creator" class="mono-exhibit mono-creator" data-exhibit="creator">
 	<div class="mono-sticky mono-pad">
 	<span class="mono-micro mono-exhibit-index">Exhibit 02 — Creator / YouTube</span>
 	<div class="mono-story">
-	<div class="mono-eyebrow">04 / The other side of my life</div>
+	<div class="mono-eyebrow">{home ? '05 / Content creation · Kuro Hein' : '04 / The other side of my life'}</div>
 	<div class="mono-stage mono-active">
-	<h2>I used to<br>make things<br>for myself.</h2>
-	<p>Research, writing, voice-over, editing. I could spend hours making a short video and genuinely enjoy the process.</p>
+	{#if home}<h2>More than<br />an engineer.</h2>{:else}<h2>I used to<br>make things<br>for myself.</h2>{/if}
+	<p>{home ? 'Kuro Hein is my YouTube channel focused on short-form gaming stories and lore, from research and scriptwriting to voice-over and video editing.' : 'Research, writing, voice-over, editing. I could spend hours making a short video and genuinely enjoy the process.'}</p>
 	</div>
 	<div class="mono-stage">
-	<h2>One more<br>video.</h2>
-	<p>Even as the hackathon consumed my routine, I kept uploading when I could. The channel was still reaching people.</p>
+	{#if home}<h2>Reach.<br />Connection.</h2>{:else}<h2>One more<br>video.</h2>{/if}
+	<p>{home ? 'Building an audience through research, storytelling and editing. Channel statistics are from saved November 2026 analytics.' : 'Even as the hackathon consumed my routine, I kept uploading when I could. The channel was still reaching people.'}</p>
 	</div>
 	<div class="mono-stage">
-	<h2>Still<br>dreaming.</h2>
-	<p>I think about returning to content creation almost every week. I didn't lose the desire to create. I lost the time.</p>
+	{#if home}<h2>Stories<br />that travel.</h2>{:else}<h2>Still<br>dreaming.</h2>{/if}
+	<p>{home ? 'One Short published on July 6, 2025 reached one million views within six days and later reached 2.3 million, according to the saved analytics.' : "I think about returning to content creation almost every week. I didn't lose the desire to create. I lost the time."}</p>
 	</div>
 	<div class="mono-stepper" aria-label="Creator story steps">
 	<button class="mono-active" data-step="0" aria-label="Step 1: Creating">
@@ -370,6 +401,7 @@
 	</button>
 	</div>
 	<span class="mono-micro mono-stage-count">01 / 03</span>
+	{#if home}<div class="portfolio-creator-links"><a href="https://www.youtube.com/@kurohein" target="_blank" rel="noopener noreferrer">Visit Kuro Hein ↗</a><a href="https://youtube.com/shorts/QZGzkR1dw7s" target="_blank" rel="noopener noreferrer">Watch the viral Short ↗</a></div>{/if}
 	</div>
 	<div class="mono-visual">
 	<div class="mono-filmstrip">
@@ -437,6 +469,7 @@
 	<span class="mono-micro mono-scene-caption">Scroll to scrub / illustrative media</span>
 	</div>
 	</section>
+{#if !home}
 <section class="mono-time mono-pad" id="mono-time">
 	<div class="mono-eyebrow">05 / The cost of responsibility</div>
 	<h2>I just wanted to go to the gym.</h2>
@@ -466,16 +499,29 @@
 	</div>
 	</div>
 	</section>
+{/if}
 <section class="mono-future" id="mono-future">
 	<div class="mono-future-sticky">
 	<div class="mono-future-head mono-pad">
 	<div>
-	<div class="mono-eyebrow">06 / A different kind of ambition</div>
-	<h2>What comes next.</h2>
+	<div class="mono-eyebrow">{home ? '06 / Technology stack' : '06 / A different kind of ambition'}</div>
+	<h2>{home ? 'My toolkit.' : 'What comes next.'}</h2>
 	</div>
-	<p>I don't want to stop building. I want to build something of my own.</p>
+	<p>{home ? 'Languages, frameworks and methods I have used across software, applied AI and creative projects.' : "I don't want to stop building. I want to build something of my own."}</p>
 	</div>
+	{#if home}
 	<div class="mono-gallery">
+		{#each [
+			{ n: '01 / LANGUAGES', title: 'Languages.', tags: ['JavaScript', 'TypeScript', 'Python', 'Java', 'PHP'], detail: 'From web fundamentals to backend and AI development.' },
+			{ n: '02 / WEB', title: 'Full-stack.', tags: ['HTML', 'CSS', 'Svelte', 'SvelteKit', 'REST APIs'], detail: 'User interfaces, backend services and web applications.' },
+			{ n: '03 / AI + DATA', title: 'Applied AI.', tags: ['Text embeddings', 'Prompt engineering', 'Typesense', 'Evaluation'], detail: 'Domain requirements, retrieval and data visualization.' },
+			{ n: '04 / DELIVERY', title: 'Leadership.', tags: ['Git', 'Code review', 'Architecture', 'Requirements'], detail: 'Technical ownership and collaborative engineering.' }
+		] as skill}
+			<article class="mono-future-card portfolio-skill-card"><div class="mono-micro">{skill.n}</div><h3>{skill.title}</h3><div class="portfolio-skill-tags">{#each skill.tags as tag}<span>{tag}</span>{/each}</div><p>{skill.detail}</p></article>
+		{/each}
+	</div>
+{:else}
+<div class="mono-gallery">
 	<article class="mono-future-card">
 	<div class="mono-micro">01 / ENGINEER</div>
 	<div class="mono-abstract"><svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="2"><path d="M28 46h104v76H28zM20 128h120M42 59h75M42 72h40M42 85h61M42 98h35"/><path d="M52 40v-8h78v67"/></svg>
@@ -505,14 +551,16 @@
 	<p>Family, health, relationships, personal projects. A life I choose.</p>
 	</article>
 	</div>
-	<div class="mono-pad mono-micro">Scroll to explore the exhibition →</div>
+	{/if}
+<div class="mono-pad mono-micro">Scroll to explore the exhibition →</div>
 	</div>
 	</section>
 <section class="mono-closing mono-pad">
 	<div>
-	<div class="mono-eyebrow">{home ? 'Still figuring it out' : 'End of chapter 10 / Still figuring it out'}</div>
-	<h2>The freedom to choose what I build next.</h2>
-	<p>Everything I've learned has somewhere to go.</p>
+	<div class="mono-eyebrow">{home ? '07 / About & contact' : 'End of chapter 10 / Still figuring it out'}</div>
+	<h2>{home ? 'Always building something.' : 'The freedom to choose what I build next.'}</h2>
+	<p>{home ? 'Software, applied AI, creative media and interactive digital experiences.' : "Everything I've learned has somewhere to go."}</p>
+	{#if home}<div class="portfolio-contact"><a href="https://github.com/HM3IT" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.youtube.com/@kurohein" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href={base + '/journey/'}>Personal Journey ↗</a></div>{/if}
 	</div>
 	</section>
 	</div>
