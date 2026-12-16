@@ -7,6 +7,7 @@
 	import './journey.css';
 	import './site-navigation.css';
 
+	let active: 'home' | 'journey' = 'home';
 	let systemReduced = false;
 	let progress = 0;
 	let covered = false;
@@ -60,6 +61,11 @@
 		if (motionDisabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		if (switching) {
 			if (type === 'link') cancel();
+			// A browser-history action takes precedence over a pending link.
+			if (type === 'popstate') {
+				window.clearTimeout(entryTimer);
+				switching = false;
+			}
 			return;
 		}
 		cover();
