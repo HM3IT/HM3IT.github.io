@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
-	import SiteTabs from './SiteTabs.svelte';
 
 	let scrollY = 0;
 
@@ -20,14 +18,6 @@
 </script>
 
 <section class="hero" aria-labelledby="hero-title">
-	<nav class="site-nav" aria-label="Primary navigation">
-		<a class="brand" href={base + '/'} aria-label="Hein Min Min Maw — home">HM3IT</a>
-		<div class="nav-links">
-			<SiteTabs active="journey" />
-			<a href="https://github.com/HM3IT" target="_blank" rel="noreferrer">GitHub</a>
-		</div>
-	</nav>
-
 	<div class="hero-stars" aria-hidden="true">
 		<span class="soft-star soft-star--one"></span>
 		<span class="soft-star soft-star--two"></span>
