@@ -1,0 +1,519 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import './journey-mono.css';
+
+	let root: HTMLDivElement;
+	type Exhibit = { el: HTMLElement; sticky: HTMLElement; last: number; reduced?: boolean; pointer: { x: number; y: number } };
+	const creatorData = [
+		['THE CREATIVE PROCESS', '40–90s', 'A short video', 'Every frame matters.', 'CREATOR ARCHIVE'],
+		['OCT 24, 2025', '1.17M', 'Views on one Short', 'One more upload.', 'VIDEO MILESTONE'],
+		['STILL DREAMING', 'Every week', 'Thinking of returning', 'Not the end.', 'WHAT COMES NEXT']
+	];
+	const clamp = (x: number) => Math.max(0, Math.min(1, x));
+	const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+
+	onMount(() => {
+		// The original MONO motion is local to this chapter; closing it releases all listeners.
+		const scope = (s: string) => s.replace(/([.#])([a-zA-Z_][\w-]*)/g, '$1mono-$2');
+		const q = <T extends HTMLElement = HTMLElement>(s: string, p: ParentNode = root) =>
+			p.querySelector<T>(scope(s))!;
+		const qa = <T extends HTMLElement = HTMLElement>(s: string, p: ParentNode = root) =>
+			Array.from(p.querySelectorAll<T>(scope(s)));
+		const motion = q<HTMLButtonElement>('#motion');
+		const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const controller = new AbortController();
+		const signal = controller.signal;
+		let reduced = media.matches, manual = false, raf = 0;
+		const navHeight = () => q('.top').offsetHeight;
+		const progress = (el: HTMLElement, sticky: HTMLElement) =>
+			clamp((navHeight() - el.getBoundingClientRect().top) / Math.max(1, el.offsetHeight - sticky.offsetHeight));
+		const exhibits: Exhibit[] = qa('[data-exhibit]').map(el => ({ el, sticky: q('.sticky', el), last: -1, pointer: { x: 0, y: 0 } }));
+		qa('.keyboard').forEach(k => { for (let i = 0; i < 48; i++) k.append(document.createElement('i')); });
+		qa('.filmstrip').forEach((f, j) => {
+			for (let i = 0; i < 9; i++) {
+				const d = document.createElement('div');
+				d.className = 'mono-filmframe';
+				d.dataset.no = String(j * 9 + i + 1).padStart(2, '0');
+				f.append(d);
+			}
+		});
+		function stage(o: Exhibit, i: number) {
+			if (i === o.last && o.reduced === reduced) return;
+			o.reduced = reduced; o.last = i;
+			qa('.stage', o.el).forEach((n, j) => {
+				n.classList.toggle('mono-active', j === i);
+				n.setAttribute('aria-hidden', String(!reduced && j !== i));
+			});
+			qa('.stepper button', o.el).forEach((n, j) => {
+				n.classList.toggle('mono-active', j === i);
+				n.setAttribute('aria-current', j === i ? 'step' : 'false');
+			});
+			q('.stage-count', o.el).textContent = '0' + (i + 1) + ' / 03';
+			if (o.el.dataset.exhibit === 'ai') {
+				qa('.screen-stage', o.el).forEach((n, j) => n.classList.toggle('mono-active', j === i));
+				q('#tech-label').textContent = ['01 / INPUTS', '02 / BUSINESS RULES', '03 / EVALUATION'][i];
+			} else {
+				const d = creatorData[i];
+				['creator-kicker', 'creator-value', 'creator-sub', 'short-title', 'short-note'].forEach((id, j) => q('#' + id).textContent = d[j]);
+			}
+		}
+		function update() {
+			raf = 0;
+			const max = Math.max(1, root.offsetHeight - window.innerHeight);
+			root.style.setProperty('--p', String(clamp(-root.getBoundingClientRect().top / max)));
+			const hero = q('#hero');
+			const hp = clamp(-hero.getBoundingClientRect().top / hero.offsetHeight);
+			hero.style.setProperty('--hero-y', (reduced ? 0 : hp * 130) + 'px');
+			for (const o of exhibits) {
+				const p = reduced ? 0 : progress(o.el, o.sticky);
+				o.el.style.setProperty('--scene', String(p));
+				stage(o, Math.min(2, Math.floor(p * 3)));
+				const set = (name: string, value: number, unit = 'px') => o.el.style.setProperty(name, value + unit);
+				if (o.el.dataset.exhibit === 'ai') {
+					const ry = p < .5 ? mix(-48, 7, p * 2) : mix(7, 38, (p - .5) * 2);
+					set('--ry', ry + o.pointer.x * 7, 'deg'); set('--rx', mix(12, -7, p) + o.pointer.y * 5, 'deg');
+					set('--rz', mix(-7, 4, p), 'deg'); set('--ty', mix(10, -26, p)); set('--float-y', mix(18, -30, p));
+				} else {
+					set('--phy', mix(-42, 42, p) + o.pointer.x * 6, 'deg'); set('--phx', mix(12, -8, p) + o.pointer.y * 4, 'deg');
+					set('--phz', mix(-12, 8, p), 'deg'); set('--phypos', mix(18, -20, p));
+					set('--film-x', mix(100, -190, p)); set('--film2-x', mix(-130, 120, p));
+					set('--edit-x', mix(36, -18, p)); set('--edit-y', mix(55, -30, p)); set('--metric-y', mix(25, -30, p));
+				}
+			}
+			const future = q('#future'), gallery = q('.gallery', future), sticky = q('.future-sticky', future);
+			const fp = reduced ? 0 : progress(future, sticky);
+			gallery.style.setProperty('--gallery-x', -fp * Math.max(0, gallery.scrollWidth - sticky.clientWidth) + 'px');
+			const tr = q('.time-track');
+			tr.style.setProperty('--time', String(reduced ? 1 : clamp((window.innerHeight - tr.getBoundingClientRect().top) / Math.min(window.innerHeight * .6, 400))));
+			const end = q('.closing');
+			end.style.setProperty('--end-y', (reduced ? 0 : clamp((window.innerHeight - end.getBoundingClientRect().top) / window.innerHeight) * -70) + 'px');
+		}
+		function schedule() { if (!raf) raf = window.requestAnimationFrame(update); }
+		function setMotion() {
+			root.classList.toggle('mono-reduced', reduced);
+			motion.textContent = 'Motion: ' + (reduced ? 'off' : 'on');
+			motion.setAttribute('aria-pressed', String(reduced));
+			schedule();
+		}
+		motion.addEventListener('click', () => { manual = true; reduced = !reduced; setMotion(); }, { signal });
+		media.addEventListener('change', e => { if (!manual) { reduced = e.matches; setMotion(); } }, { signal });
+		window.addEventListener('scroll', schedule, { passive: true, signal });
+		window.addEventListener('resize', schedule, { signal });
+		root.addEventListener('click', e => {
+			const target = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="#mono-"]') : null;
+			if (!target) return;
+			const destination = root.querySelector<HTMLElement>(target.hash);
+			if (!destination) return;
+			e.preventDefault();
+			window.scrollTo({ top: window.scrollY + destination.getBoundingClientRect().top - navHeight(), behavior: reduced ? ('instant' as ScrollBehavior) : 'smooth' });
+		}, { signal });
+		for (const o of exhibits) {
+			qa<HTMLButtonElement>('.stepper button', o.el).forEach(b => b.addEventListener('click', () => {
+				const i = Number(b.dataset.step);
+				const start = window.scrollY + o.el.getBoundingClientRect().top - navHeight();
+				const span = o.el.offsetHeight - o.sticky.offsetHeight;
+				window.scrollTo({ top: start + span * ((i + .2) / 3), behavior: reduced ? ('instant' as ScrollBehavior) : 'smooth' });
+			}, { signal }));
+			o.sticky.addEventListener('pointermove', e => {
+				if (reduced || e.pointerType === 'touch') return;
+				const r = o.sticky.getBoundingClientRect();
+				o.pointer.x = (e.clientX - r.left) / r.width * 2 - 1;
+				o.pointer.y = (e.clientY - r.top) / r.height * 2 - 1;
+				schedule();
+			}, { signal });
+			o.sticky.addEventListener('pointerleave', () => { o.pointer.x = o.pointer.y = 0; schedule(); }, { signal });
+		}
+		const hero = q('#hero');
+		hero.addEventListener('pointermove', e => {
+			if (reduced || e.pointerType === 'touch') return;
+			const r = hero.getBoundingClientRect();
+			hero.style.setProperty('--hx', (e.clientY - r.top - r.height / 2) / r.height * -13 + 'deg');
+			hero.style.setProperty('--hy', (e.clientX - r.left - r.width / 2) / r.width * 21 + 'deg');
+		}, { signal });
+		hero.addEventListener('pointerleave', () => { hero.style.setProperty('--hx', '0deg'); hero.style.setProperty('--hy', '0deg'); }, { signal });
+		qa('.future-card').forEach(c => {
+			c.addEventListener('pointermove', e => {
+				if (reduced || e.pointerType === 'touch') return;
+				const r = c.getBoundingClientRect();
+				c.style.setProperty('--card-x', (e.clientY - r.top - r.height / 2) / r.height * -9 + 'deg');
+				c.style.setProperty('--card-y', (e.clientX - r.left - r.width / 2) / r.width * 12 + 'deg');
+			}, { signal });
+			c.addEventListener('pointerleave', () => { c.style.setProperty('--card-x', '0deg'); c.style.setProperty('--card-y', '0deg'); }, { signal });
+		});
+		setMotion();
+		return () => { controller.abort(); if (raf) window.cancelAnimationFrame(raf); };
+	});
+</script>
+
+<div class="chapter-mono" bind:this={root}>
+<header class="mono-top">
+	<a href="#mono-top" class="mono-brand">H3IN<span> / MONO</span>
+	</a>
+	<nav class="mono-nav" aria-label="Chapter sections">
+	<a href="#mono-ai">AI</a>
+	<a href="#mono-creator">Creator</a>
+	<a href="#mono-lead">Leadership</a>
+	<a href="#mono-future">Future</a>
+	</nav>
+	<button class="mono-motion" id="mono-motion" aria-pressed="false">Motion: on</button>
+	<div class="mono-progress">
+	</div>
+	</header>
+<div id="mono-top">
+	<section class="mono-hero mono-pad" id="mono-hero">
+	<div class="mono-hero-grid">
+	</div>
+	<div class="mono-hero-copy">
+	<div class="mono-eyebrow">Chapter 10 / 2025–2026</div>
+	<h1>Beyond<br>my own<br>
+	<span>code.</span>
+	</h1>
+	<p>A developer, a creator, a technical lead. And a person still trying to decide what kind of life to build.</p>
+	</div>
+	<div class="mono-hero-art" aria-hidden="true">
+	<div class="mono-hero-orbit">
+	</div>
+	<div class="mono-hero-slabs">
+	<div class="mono-slab mono-s3"><small>03 / NEXT</small><strong>?</strong>
+	<div class="mono-ruler">
+	</div>
+	</div>
+	<div class="mono-slab mono-s2"><small>02 / ENGINEER</small><strong>AI</strong>
+	<div class="mono-ruler">
+	</div>
+	</div>
+	<div class="mono-slab mono-s1"><small>01 / CREATOR</small><strong>10.</strong>
+	<div class="mono-ruler">
+	</div>
+	</div>
+	</div>
+	<span class="mono-micro mono-art-label">An archive in motion / 001</span>
+	</div>
+	<div class="mono-hero-bottom">
+	<span class="mono-micro">A life in layers — interactive chapter</span>
+	<a class="mono-arrow" href="#mono-ai" aria-label="Scroll to the AI exhibit">↓</a>
+	<span class="mono-micro">Scroll to explore</span>
+	</div>
+	</section>
+<section id="mono-ai" class="mono-exhibit mono-tech" data-exhibit="ai">
+	<div class="mono-sticky mono-pad">
+	<span class="mono-micro mono-exhibit-index">Exhibit 01 — AI / Engineering</span>
+	<div class="mono-story">
+	<div class="mono-eyebrow">01 / A different kind of engineering</div>
+	<div class="mono-stage mono-active">
+	<h2>From code<br>to claims.</h2>
+	<p>Six weeks of a hackathon felt like an entire year. I joined as a full-stack developer, then found myself learning how insurance actually works.</p>
+	</div>
+	<div class="mono-stage">
+	<h2>What is the<br>right answer?</h2>
+	<p>Policy wording could be broad. Before tuning the AI, we had to clarify the intended business rules and understand the evidence.</p>
+	</div>
+	<div class="mono-stage">
+	<h2>Test.<br>Learn.<br>Repeat.</h2>
+	<p>Prompt chaining, few-shot examples and directional guidance helped us aim for more consistent outputs. Evaluation was never just about the model.</p>
+	</div>
+	<div class="mono-stepper" aria-label="AI story steps">
+	<button class="mono-active" data-step="0" aria-label="Step 1: Hackathon">
+	</button>
+	<button data-step="1" aria-label="Step 2: Rules">
+	</button>
+	<button data-step="2" aria-label="Step 3: Evaluation">
+	</button>
+	</div>
+	<span class="mono-micro mono-stage-count">01 / 03</span>
+	</div>
+	<div class="mono-visual">
+	<div class="mono-technical-grid">
+	</div>
+	<div class="mono-scene-no" aria-hidden="true">01</div>
+	<div class="mono-computer" aria-label="Rotating 3D desktop computer with illustrative insurance workflow">
+	<div class="mono-monitor">
+	<div class="mono-back">MONO.</div>
+	<div class="mono-edge mono-l">
+	</div>
+	<div class="mono-edge mono-r">
+	</div>
+	<div class="mono-edge mono-t">
+	</div>
+	<div class="mono-edge mono-b">
+	</div>
+	<div class="mono-face">
+	<div class="mono-screen">
+	<div class="mono-screenbar">
+	<span>● ● ● &nbsp; CLAIM LAB</span>
+	<span>CONCEPT / 01</span>
+	</div>
+	<div class="mono-screenbody">
+	<div class="mono-screen-stage mono-active">
+	<div class="mono-terminal-title">01 / Input layer</div>
+	<div class="mono-code">const claim = &#123;<br>&nbsp; evidence: <b>documents</b>,<br>&nbsp; policy: <b>conditions</b><br>&#125;;</div>
+	<div class="mono-nodes">
+	<div class="mono-node">Evidence</div>
+	<div class="mono-node">Policy</div>
+	</div>
+	<div class="mono-status">Assess the claim against its coverage.</div>
+	</div>
+	<div class="mono-screen-stage">
+	<div class="mono-terminal-title">02 / Interpret rules</div>
+	<div class="mono-nodes">
+	<div class="mono-node">Read</div>
+	<div class="mono-node">Clarify</div>
+	<div class="mono-node mono-main">Assess</div>
+	</div>
+	<div class="mono-code">if (evidence_missing) &#123;<br>&nbsp; request_more_information();<br>&#125;</div>
+	<div class="mono-status">Define intended outcomes first.</div>
+	</div>
+	<div class="mono-screen-stage">
+	<div class="mono-terminal-title">03 / Evaluation</div>
+	<div class="mono-nodes">
+	<div class="mono-node">Approve</div>
+	<div class="mono-node">More info</div>
+	<div class="mono-node">Decline</div>
+	</div>
+	<div class="mono-code">evaluate → compare → refine</div>
+	<div class="mono-status">Consistency through iteration.</div>
+	</div>
+	</div>
+	<div class="mono-screen-footer">
+	<span>Illustrative / no client data</span>
+	<span>● READY</span>
+	</div>
+	</div>
+	</div>
+	</div>
+	<div class="mono-stand">
+	</div>
+	<div class="mono-foot">
+	</div>
+	<div class="mono-keyboard" aria-hidden="true">
+	</div>
+	</div>
+	<div class="mono-float-label mono-micro" id="mono-tech-label">01 / INPUTS</div>
+	</div>
+	<div class="mono-scene-meter">
+	</div>
+	<div class="mono-micro mono-scene-caption">Scroll to rotate / conceptual architecture</div>
+	</div>
+	</section>
+<section class="mono-chapter-break mono-pad">
+	<div class="mono-eyebrow">The promotion</div>
+	<div>
+	<h2>More than writing code.</h2>
+	<p>Our five-person hackathon team grew into a project involving more than twenty people. My boss offered me the Technical Lead role, with a salary increase. The job changed in ways I hadn't anticipated.</p>
+	</div>
+	</section>
+<section class="mono-lead mono-pad" id="mono-lead">
+	<div class="mono-lead-intro">
+	<div>
+	<div class="mono-eyebrow">02 / Responsibilities</div>
+	<h2>Things<br>started piling up.</h2>
+	</div>
+	<p>It wasn't just about my own code anymore. Scroll through the layers of responsibility.</p>
+	</div>
+	<div class="mono-lead-stack">
+	<article class="mono-lead-card" style="--i:0;--card:#f2f2ef;--fg:#191b1c">
+	<span class="mono-num">01</span>
+	<h3>Build.</h3>
+	<p>Architecture, code reviews, AI systems and technical decisions.</p>
+	</article>
+	<article class="mono-lead-card" style="--i:1;--card:#c2c5c5;--fg:#191b1c">
+	<span class="mono-num">02</span>
+	<h3>Interpret.</h3>
+	<p>Understand business rules, clarify requirements and translate ambiguity into something the team can build.</p>
+	</article>
+	<article class="mono-lead-card" style="--i:2;--card:#85898b;--fg:#111">
+	<span class="mono-num">03</span>
+	<h3>Lead.</h3>
+	<p>Assign tasks, align people, evaluate results and learn that not everyone works the same way I do.</p>
+	</article>
+	<article class="mono-lead-card" style="--i:3;--card:#303336;--fg:#eee">
+	<span class="mono-num">04</span>
+	<h3>Carry.</h3>
+	<p>Changing priorities, night meetings, delivery pressure. Sometimes the work followed me even into sleep.</p>
+	</article>
+	</div>
+	</section>
+<section class="mono-quiet mono-pad">
+	<div class="mono-eyebrow">03 / A quiet moment</div>
+	<h2>We won.<span>I didn't really feel anything.</span>
+	</h2>
+	<p>Professionally, I was moving forward. Personally, I was still thinking about the YouTube channel I could no longer keep up with.</p>
+	</section>
+<section id="mono-creator" class="mono-exhibit mono-creator" data-exhibit="creator">
+	<div class="mono-sticky mono-pad">
+	<span class="mono-micro mono-exhibit-index">Exhibit 02 — Creator / YouTube</span>
+	<div class="mono-story">
+	<div class="mono-eyebrow">04 / The other side of my life</div>
+	<div class="mono-stage mono-active">
+	<h2>I used to<br>make things<br>for myself.</h2>
+	<p>Research, writing, voice-over, editing. I could spend hours making a short video and genuinely enjoy the process.</p>
+	</div>
+	<div class="mono-stage">
+	<h2>One more<br>video.</h2>
+	<p>Even as the hackathon consumed my routine, I kept uploading when I could. The channel was still reaching people.</p>
+	</div>
+	<div class="mono-stage">
+	<h2>Still<br>dreaming.</h2>
+	<p>I think about returning to content creation almost every week. I didn't lose the desire to create. I lost the time.</p>
+	</div>
+	<div class="mono-stepper" aria-label="Creator story steps">
+	<button class="mono-active" data-step="0" aria-label="Step 1: Creating">
+	</button>
+	<button data-step="1" aria-label="Step 2: Uploads">
+	</button>
+	<button data-step="2" aria-label="Step 3: Dreaming">
+	</button>
+	</div>
+	<span class="mono-micro mono-stage-count">01 / 03</span>
+	</div>
+	<div class="mono-visual">
+	<div class="mono-filmstrip">
+	</div>
+	<div class="mono-filmstrip mono-bottom">
+	</div>
+	<div class="mono-creator-metric">
+	<span class="mono-micro" id="mono-creator-kicker">THE CREATIVE PROCESS</span><strong id="mono-creator-value">40–90s</strong>
+	<span class="mono-micro" id="mono-creator-sub">A short video</span>
+	</div>
+	<div class="mono-phone" aria-label="3D phone showing a conceptual YouTube Short">
+	<div class="mono-phone-back">
+	</div>
+	<div class="mono-phone-side">
+	</div>
+	<div class="mono-phone-side mono-right">
+	</div>
+	<div class="mono-phone-front">
+	<div class="mono-phone-screen">
+	<div class="mono-short-scene">
+	</div>
+	<div class="mono-play-mark">▷</div>
+	<div class="mono-short-copy">
+	<span>H3IN / SHORTS</span><b id="mono-short-title">Every frame matters.</b>
+	<span id="mono-short-note">CREATOR ARCHIVE</span>
+	</div>
+	<div class="mono-short-meta">
+	<span>Shorts / concept</span>
+	<span>01:12</span>
+	</div>
+	</div>
+	</div>
+	</div>
+	<div class="mono-editor-panel">
+	<header>
+	<span>EDITING TIMELINE</span>
+	<span>00:01:12</span>
+	</header>
+	<div class="mono-tracks">
+	<div class="mono-track">
+	<div class="mono-clip" style="flex:3">
+	</div>
+	<div class="mono-clip">
+	</div>
+	<div class="mono-clip" style="flex:2">
+	</div>
+	</div>
+	<div class="mono-track">
+	<div class="mono-clip">
+	</div>
+	<div class="mono-clip" style="flex:4">
+	</div>
+	</div>
+	<div class="mono-track">
+	<div class="mono-clip">
+	</div>
+	</div>
+	<div class="mono-playhead">
+	</div>
+	</div>
+	</div>
+	</div>
+	<div class="mono-scene-meter">
+	</div>
+	<span class="mono-micro mono-scene-caption">Scroll to scrub / illustrative media</span>
+	</div>
+	</section>
+<section class="mono-time mono-pad" id="mono-time">
+	<div class="mono-eyebrow">05 / The cost of responsibility</div>
+	<h2>I just wanted to go to the gym.</h2>
+	<div class="mono-time-grid">
+	<p>Night meetings sometimes pushed my gym sessions to 9 PM. I'd get home at 11:30 PM. Even when I finally slept, I was still thinking about work.</p>
+	<div class="mono-time-track">
+	<div class="mono-micro" style="margin-bottom:18px">An illustrative late-meeting evening</div>
+	<div class="mono-timescale">
+	<span>6 PM</span>
+	<span>9 PM</span>
+	<span>12 AM</span>
+	</div>
+	<div class="mono-time-bars">
+	<div>Work</div>
+	<div>Gym + travel</div>
+	<div>
+	</div>
+	</div>
+	<div class="mono-time-legend">
+	<span>Work / meetings <b>Until ~9 PM</b>
+	</span>
+	<span>Gym + travel <b>9–11:30 PM</b>
+	</span>
+	<span>Back home <b>11:30 PM</b>
+	</span>
+	</div>
+	</div>
+	</div>
+	</section>
+<section class="mono-future" id="mono-future">
+	<div class="mono-future-sticky">
+	<div class="mono-future-head mono-pad">
+	<div>
+	<div class="mono-eyebrow">06 / A different kind of ambition</div>
+	<h2>What comes next.</h2>
+	</div>
+	<p>I don't want to stop building. I want to build something of my own.</p>
+	</div>
+	<div class="mono-gallery">
+	<article class="mono-future-card">
+	<div class="mono-micro">01 / ENGINEER</div>
+	<div class="mono-abstract"><svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="2"><path d="M28 46h104v76H28zM20 128h120M42 59h75M42 72h40M42 85h61M42 98h35"/><path d="M52 40v-8h78v67"/></svg>
+	</div>
+	<h3>Software<br>& AI.</h3>
+	<p>Build websites, apps and systems for the things I care about.</p>
+	</article>
+	<article class="mono-future-card">
+	<div class="mono-micro">02 / CREATOR</div>
+	<div class="mono-abstract"><svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="2"><rect x="35" y="19" width="90" height="122" rx="10"/><path d="m70 56 29 19-29 19zM48 31h63M48 129h63"/></svg>
+	</div>
+	<h3>Content<br>again.</h3>
+	<p>Make videos because I enjoy creating, not because I have to.</p>
+	</article>
+	<article class="mono-future-card">
+	<div class="mono-micro">03 / FAMILY</div>
+	<div class="mono-abstract"><svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 128 60 57 108 128ZM77 128l34-47 37 47M60 57v71M35 128l25-40 26 40M6 138h148"/><circle cx="116" cy="39" r="18"/></svg>
+	</div>
+	<h3>Home<br>& family.</h3>
+	<p>An outdoor retreat, café and hospitality business back home.</p>
+	</article>
+	<article class="mono-future-card">
+	<div class="mono-micro">04 / FREEDOM</div>
+	<div class="mono-abstract"><svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="2"><circle cx="80" cy="80" r="57"/><path d="M80 20v120M20 80h120M35 35l90 90M125 35l-90 90"/><circle cx="80" cy="80" r="25"/></svg>
+	</div>
+	<h3>My own<br>time.</h3>
+	<p>Family, health, relationships, personal projects. A life I choose.</p>
+	</article>
+	</div>
+	<div class="mono-pad mono-micro">Scroll to explore the exhibition →</div>
+	</div>
+	</section>
+<section class="mono-closing mono-pad">
+	<div>
+	<div class="mono-eyebrow">End of chapter 10 / Still figuring it out</div>
+	<h2>The freedom to choose what I build next.</h2>
+	<p>Everything I've learned has somewhere to go.</p>
+	</div>
+	</section>
+	</div>
+	<footer class="mono-footer">
+	<span>H3IN JOURNEY / MONO 10</span>
+	<span>A life in layers</span>
+	<a href="#mono-top">Back to top ↑</a>
+	</footer>
+</div>
