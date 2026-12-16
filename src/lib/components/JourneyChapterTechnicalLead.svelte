@@ -188,7 +188,7 @@
 	</div>
 	<div class="mono-hero-copy">
 	<div class="mono-eyebrow">{home ? translate(language, "Hein Min Min Maw / Developer · Creator") : 'Chapter 10 / 2025–2026'}</div>
-	<h1>{#if language === 'en'}Beyond<br>my own<br><span>code.</span>{:else}{translate(language, "Beyond my own code.")}{/if}</h1>
+	<h1>{#if language !== 'zh-CN'}Beyond<br>my own<br><span>code.</span>{:else}{translate(language, "Beyond my own code.")}{/if}</h1>
 	<p>{home ? translate(language, "Software engineer, AI engineer, technical lead and content creator. I build software, explore applied AI and turn complex ideas into useful digital experiences.") : 'A developer, a creator, a technical lead. And a person still trying to decide what kind of life to build.'}</p>
 	{#if home}<div class="portfolio-hero-links"><a href="#mono-projects">{translate(language, "Explore my work ↘")}</a><a href="https://github.com/HM3IT" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>{/if}
 	</div>
@@ -223,15 +223,15 @@
 	<div class="mono-story">
 	<div class="mono-eyebrow">{home ? translate(language, "01 / Technical expertise") : '01 / A different kind of engineering'}</div>
 	<div class="mono-stage mono-active">
-	{#if home}<h2>{#if language === 'en'}Engineering<br />with purpose.{:else}{translate(language, "Engineering with purpose.")}{/if}</h2>{:else}<h2>From code<br>to claims.</h2>{/if}
+	{#if home}<h2>{#if language !== 'zh-CN'}Engineering<br />with purpose.{:else}{translate(language, "Engineering with purpose.")}{/if}</h2>{:else}<h2>From code<br>to claims.</h2>{/if}
 	<p>{home ? translate(language, "Full-stack software engineering and applied AI, connecting user interfaces, backend systems and real business requirements.") : 'Six weeks of a hackathon felt like an entire year. I joined as a full-stack developer, then found myself learning how insurance actually works.'}</p>
 	</div>
 	<div class="mono-stage">
-	{#if home}<h2>{#if language === 'en'}From rules<br />to systems.{:else}{translate(language, "From rules to systems.")}{/if}</h2>{:else}<h2>What is the<br>right answer?</h2>{/if}
+	{#if home}<h2>{#if language !== 'zh-CN'}From rules<br />to systems.{:else}{translate(language, "From rules to systems.")}{/if}</h2>{:else}<h2>What is the<br>right answer?</h2>{/if}
 	<p>{home ? translate(language, "I translate ambiguous requirements into clear business rules and technical workflows, connecting domain knowledge with software design.") : 'Policy wording could be broad. Before tuning the AI, we had to clarify the intended business rules and understand the evidence.'}</p>
 	</div>
 	<div class="mono-stage">
-	<h2>{#if language === 'en'}Test.<br>Learn.<br>Repeat.{:else}{translate(language, "Test. Learn. Repeat.")}{/if}</h2>
+	<h2>{#if language !== 'zh-CN'}Test.<br>Learn.<br>Repeat.{:else}{translate(language, "Test. Learn. Repeat.")}{/if}</h2>
 	<p>{home ? translate(language, "Prompt chaining, few-shot examples, directional guidance and evaluation: practical techniques for improving consistency in AI systems.") : 'Prompt chaining, few-shot examples and directional guidance helped us aim for more consistent outputs. Evaluation was never just about the model.'}</p>
 	</div>
 	<div class="mono-stepper" aria-label={translate(language, "AI story steps")}>
@@ -328,7 +328,7 @@
 	<div class="mono-lead-intro">
 	<div>
 	<div class="mono-eyebrow">{home ? translate(language, "02 / Leadership experience") : '02 / Responsibilities'}</div>
-	{#if home}<h2>{#if language === 'en'}Beyond<br />individual code.{:else}{translate(language, "Beyond individual code.")}{/if}</h2>{:else}<h2>Things<br>started piling up.</h2>{/if}
+	{#if home}<h2>{#if language !== 'zh-CN'}Beyond<br />individual code.{:else}{translate(language, "Beyond individual code.")}{/if}</h2>{:else}<h2>Things<br>started piling up.</h2>{/if}
 	</div>
 	<p>{home ? translate(language, "Engineering is also about helping teams build the right systems. Explore the four layers of my technical leadership.") : "It wasn't just about my own code anymore. Scroll through the layers of responsibility."}</p>
 	</div>
@@ -358,7 +358,7 @@
 {#if home}
 	<section class="portfolio-achievements mono-pad" id="mono-achievements">
 		<div class="mono-eyebrow">{translate(language, "03 / Selected achievements")}</div>
-		<h2>{#if language === 'en'}Built. Tested.<br />Achieved.{:else}{translate(language, "Built. Tested. Achieved.")}{/if}</h2>
+		<h2>{#if language !== 'zh-CN'}Built. Tested.<br />Achieved.{:else}{translate(language, "Built. Tested. Achieved.")}{/if}</h2>
 		<div class="portfolio-awards">
 			<article class="portfolio-award">
 				<div class="award-visual" aria-hidden="true"><svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M53 22h54v27c0 24-12 38-27 38S53 73 53 49zM53 29H34v18c0 15 12 24 25 24M107 29h19v18c0 15-12 24-25 24M80 87v15M60 103h40v9H60z"/><path d="m80 37 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/></svg></div>
@@ -390,15 +390,15 @@
 	<div class="mono-story">
 	<div class="mono-eyebrow">{home ? translate(language, "05 / Content creation · Kuro Hein") : '04 / The other side of my life'}</div>
 	<div class="mono-stage mono-active">
-	{#if home}<h2>{#if language === 'en'}More than<br />an engineer.{:else}{translate(language, "More than an engineer.")}{/if}</h2>{:else}<h2>I used to<br>make things<br>for myself.</h2>{/if}
+	{#if home}<h2>{#if language !== 'zh-CN'}More than<br />an engineer.{:else}{translate(language, "More than an engineer.")}{/if}</h2>{:else}<h2>I used to<br>make things<br>for myself.</h2>{/if}
 	<p>{home ? translate(language, "Kuro Hein is my YouTube channel focused on short-form gaming stories and lore, from research and scriptwriting to voice-over and video editing.") : 'Research, writing, voice-over, editing. I could spend hours making a short video and genuinely enjoy the process.'}</p>
 	</div>
 	<div class="mono-stage">
-	{#if home}<h2>{#if language === 'en'}Reach.<br />Connection.{:else}{translate(language, "Reach. Connection.")}{/if}</h2>{:else}<h2>One more<br>video.</h2>{/if}
+	{#if home}<h2>{#if language !== 'zh-CN'}Reach.<br />Connection.{:else}{translate(language, "Reach. Connection.")}{/if}</h2>{:else}<h2>One more<br>video.</h2>{/if}
 	<p>{home ? translate(language, "Building an audience through research, storytelling and editing. Channel statistics are from saved November 2026 analytics.") : 'Even as the hackathon consumed my routine, I kept uploading when I could. The channel was still reaching people.'}</p>
 	</div>
 	<div class="mono-stage">
-	{#if home}<h2>{#if language === 'en'}Stories<br />that travel.{:else}{translate(language, "Stories that travel.")}{/if}</h2>{:else}<h2>Still<br>dreaming.</h2>{/if}
+	{#if home}<h2>{#if language !== 'zh-CN'}Stories<br />that travel.{:else}{translate(language, "Stories that travel.")}{/if}</h2>{:else}<h2>Still<br>dreaming.</h2>{/if}
 	<p>{home ? translate(language, "One Short published on July 6, 2025 reached one million views within six days and later reached 2.3 million, according to the saved analytics.") : "I think about returning to content creation almost every week. I didn't lose the desire to create. I lost the time."}</p>
 	</div>
 	<div class="mono-stepper" aria-label={translate(language, "Creator story steps")}>
