@@ -62,7 +62,7 @@
 	/* Keep both route tabs and the language selector available on phones. */
 	.language-select { font: inherit; font-size: 12px; max-width: 105px; border: 1px solid #999; border-radius: 6px; padding: 7px 5px; background: #f2f2ef; color: #171819; }
 	.motion-short { display: none; }
-	.site-header[lang="my"], .site-header[lang="my"] .language-select { font-family: "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu", sans-serif; }
+	.site-header[lang="my"] .language-select { font-family: Arial, Helvetica, "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu", sans-serif; }
 	.site-header[lang="zh-CN"] { font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
 	@media (max-width: 1500px) { .site-header:not(.archive) .site-section-links { display: none; } }
 	@media (max-width: 1100px) { .site-section-links { display: none; } }
