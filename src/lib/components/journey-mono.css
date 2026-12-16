@@ -593,3 +593,49 @@ body:has(.mono-home)::before, body:has(.mono-home)::after { display: none; }
 @media (max-width: 380px) {
  .chapter-mono.mono-home .mono-brand > span { display: none; }
 }
+
+/* Portfolio-only editorial details. The archive keeps its original styling. */
+.chapter-mono.mono-home .portfolio-hero-links,
+.chapter-mono.mono-home .portfolio-creator-links,
+.chapter-mono.mono-home .portfolio-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chapter-mono.mono-home .portfolio-hero-links a,
+.chapter-mono.mono-home .portfolio-contact a { padding: 11px 15px; border: 1px solid #777; font-size: 12px; }
+.chapter-mono.mono-home .portfolio-hero-links a:first-child { background: #303336; color: #f7f7f4; }
+.chapter-mono.mono-home .portfolio-creator-links a { color: #f2f2f0; border-bottom: 1px solid #FF4141; padding-block: 5px; font-size: 12px; }
+.chapter-mono.mono-home .portfolio-creator-links a:focus-visible { outline-color: #f2f2f0; }
+.chapter-mono.mono-home .portfolio-achievements { background: #202224; color: #f2f2ef; padding-block: clamp(64px, 9vw, 130px); }
+.chapter-mono.mono-home .portfolio-achievements h2 { margin: 22px 0 40px; }
+.chapter-mono.mono-home .portfolio-awards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 26px); }
+.chapter-mono.mono-home .portfolio-award { min-width: 0; display: flex; flex-direction: column; gap: 15px; border: 1px solid #5c6062; background: linear-gradient(145deg,#333638,#242729); padding: clamp(16px, 2.5vw, 32px); }
+.chapter-mono.mono-home .portfolio-award h3 { font-size: clamp(24px, 3vw, 42px); letter-spacing: -.05em; }
+.chapter-mono.mono-home .portfolio-award p { color: #d2d4d4; font-size: 14px; line-height: 1.65; }
+.chapter-mono.mono-home .portfolio-award .mono-micro { color: #bfc3c5; }
+.chapter-mono.mono-home .portfolio-award img { width: 100%; height: clamp(120px, 16vw, 220px); object-fit: contain; background: #181a1b; margin-top: auto; }
+.chapter-mono.mono-home .award-visual { height: 135px; color: #d1d3d4; display: grid; place-items: center; }
+.chapter-mono.mono-home .award-visual svg { width: min(100%, 170px); height: 100%; transform: perspective(500px) rotateY(-18deg); transition: transform .45s ease; }
+.chapter-mono.mono-home .portfolio-award:hover .award-visual svg { transform: perspective(500px) rotateY(14deg); }
+.chapter-mono.mono-home .award-number { height: 135px; display: flex; align-items: center; font-size: clamp(70px, 10vw, 140px); font-weight: 600; letter-spacing: -.09em; color: #e8e8e5; }
+.chapter-mono.mono-home .portfolio-skill-card { justify-content: flex-start; gap: 17px; }
+.chapter-mono.mono-home .portfolio-skill-card h3 { max-width: 100%; }
+.chapter-mono.mono-home .portfolio-skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.chapter-mono.mono-home .portfolio-skill-tags span { border: 1px solid currentColor; padding: 5px 9px; font: 11px/1.2 monospace; border-radius: 2px; }
+.chapter-mono.mono-home .portfolio-skill-card p { margin-top: auto; }
+.chapter-mono.mono-home .portfolio-contact { justify-content: center; }
+.chapter-mono.mono-home .mono-creator .mono-story h2 { font-size: clamp(42px, 6.7vw, 100px); }
+@media (max-width: 800px) {
+ .chapter-mono.mono-home .portfolio-awards { grid-template-columns: 1fr; }
+ .chapter-mono.mono-home .portfolio-award img { height: auto; max-height: 240px; }
+ .chapter-mono.mono-home .portfolio-award { gap: 12px; }
+ .chapter-mono.mono-home .mono-nav > a.portfolio-work-link { display: inline; }
+ .chapter-mono.mono-home .mono-creator .mono-story h2 { font-size: clamp(36px, 8.8vw, 60px); }
+ .chapter-mono.mono-home .portfolio-creator-links { margin-top: 8px; gap: 8px; }
+ .chapter-mono.mono-home .portfolio-creator-links a { font-size: 11px; }
+ .chapter-mono.mono-home .portfolio-hero-links { margin-top: 14px; }
+}
+@media (max-width: 380px) {
+ .chapter-mono.mono-home .mono-nav > a.portfolio-work-link { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .chapter-mono.mono-home .award-visual svg { transform: none !important; transition: none; }
+}
+.chapter-mono.mono-home.mono-reduced .award-visual svg { transform: none !important; transition: none; }
