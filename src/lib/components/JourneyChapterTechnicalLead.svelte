@@ -1,5 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { base } from '$app/paths';
+	import SiteTabs from './SiteTabs.svelte';
+
+	export let home = false;
 	import './journey-mono.css';
 
 	let root: HTMLDivElement;
@@ -145,11 +149,12 @@
 	});
 </script>
 
-<div class="chapter-mono" bind:this={root}>
+<div class="chapter-mono" class:mono-home={home} bind:this={root}>
 <header class="mono-top">
-	<a href="#mono-top" class="mono-brand">H3IN<span> / MONO</span>
+	<a href={home ? base + '/' : '#mono-top'} class="mono-brand">H3IN<span> / MONO</span>
 	</a>
-	<nav class="mono-nav" aria-label="Chapter sections">
+	<nav class="mono-nav" aria-label={home ? 'Primary navigation and page sections' : 'Chapter sections'}>
+	{#if home}<SiteTabs active="home" />{/if}
 	<a href="#mono-ai">AI</a>
 	<a href="#mono-creator">Creator</a>
 	<a href="#mono-lead">Leadership</a>
@@ -164,7 +169,7 @@
 	<div class="mono-hero-grid">
 	</div>
 	<div class="mono-hero-copy">
-	<div class="mono-eyebrow">Chapter 10 / 2025–2026</div>
+	<div class="mono-eyebrow">{home ? 'Hein Min Min Maw / Developer · Creator' : 'Chapter 10 / 2025–2026'}</div>
 	<h1>Beyond<br>my own<br>
 	<span>code.</span>
 	</h1>
@@ -182,7 +187,7 @@
 	<div class="mono-ruler">
 	</div>
 	</div>
-	<div class="mono-slab mono-s1"><small>01 / CREATOR</small><strong>10.</strong>
+	<div class="mono-slab mono-s1"><small>01 / CREATOR</small><strong>{home ? 'ME.' : '10.'}</strong>
 	<div class="mono-ruler">
 	</div>
 	</div>
@@ -190,7 +195,7 @@
 	<span class="mono-micro mono-art-label">An archive in motion / 001</span>
 	</div>
 	<div class="mono-hero-bottom">
-	<span class="mono-micro">A life in layers — interactive chapter</span>
+	<span class="mono-micro">{home ? 'A life in layers — personal portfolio' : 'A life in layers — interactive chapter'}</span>
 	<a class="mono-arrow" href="#mono-ai" aria-label="Scroll to the AI exhibit">↓</a>
 	<span class="mono-micro">Scroll to explore</span>
 	</div>
@@ -505,15 +510,15 @@
 	</section>
 <section class="mono-closing mono-pad">
 	<div>
-	<div class="mono-eyebrow">End of chapter 10 / Still figuring it out</div>
+	<div class="mono-eyebrow">{home ? 'Still figuring it out' : 'End of chapter 10 / Still figuring it out'}</div>
 	<h2>The freedom to choose what I build next.</h2>
 	<p>Everything I've learned has somewhere to go.</p>
 	</div>
 	</section>
 	</div>
 	<footer class="mono-footer">
-	<span>H3IN JOURNEY / MONO 10</span>
-	<span>A life in layers</span>
+	<span>{home ? 'H3IN / MONO' : 'H3IN JOURNEY / MONO 10'}</span>
+	{#if home}<a href={base + '/journey/'}>Explore the journey ↗</a>{:else}<span>A life in layers</span>{/if}
 	<a href="#mono-top">Back to top ↑</a>
 	</footer>
 </div>
