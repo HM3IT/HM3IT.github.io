@@ -640,28 +640,27 @@ body:has(.mono-home)::before, body:has(.mono-home)::after { display: none; }
 }
 .chapter-mono.mono-home.mono-reduced .award-visual svg { transform: none !important; transition: none; }
 
-/* Native-script typography is scoped to MONO, never the English archive.
-   Use locally available Unicode fonts; no external font service is required. */
-
+/* Chinese mode preserves the English display typography. Only translated
+   prose, controls and conceptual diagrams need Chinese-script fallbacks. */
 .chapter-mono.mono-home[lang="zh-CN"] {
- --portfolio-script-font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "WenQuanYi Micro Hei", sans-serif;
- font-family: var(--portfolio-script-font);
+ --portfolio-script-font: Arial, Helvetica, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "WenQuanYi Micro Hei", sans-serif;
 }
-.chapter-mono.mono-home[lang="zh-CN"] :is(h1,h2,h3,p,button,a,.mono-micro,.mono-eyebrow,.mono-node,.mono-terminal-title,.mono-status,.mono-screen-footer,.mono-screenbar,.mono-short-copy,.mono-short-copy b,.mono-short-copy span,.mono-short-meta,.mono-editor-panel header,.project-tags span,.device-top,.preview-note,.portfolio-skill-tags span,.mono-slab small,.archive-concept strong) {
+.chapter-mono.mono-home[lang="zh-CN"] :is(p,button,a,.mono-node,.mono-status,.mono-screen-footer,.mono-screenbar,.mono-short-meta,.project-tags span,.preview-note,.portfolio-skill-tags span,.claim-concept) {
  font-family: var(--portfolio-script-font);
- letter-spacing: 0;
- text-transform: none;
  overflow-wrap: anywhere;
 }
-.chapter-mono.mono-home[lang="zh-CN"] .mono-hero-copy h1 { font-size: clamp(58px,8.5vw,140px); line-height: 1.18; }
-.chapter-mono.mono-home[lang="zh-CN"] :is(.mono-story h2,.portfolio-achievements h2,.project-heading h2,.mono-lead-intro h2,.mono-future-head h2,.mono-chapter-break h2) { font-size: clamp(34px,5.4vw,84px); line-height: 1.2; }
-.chapter-mono.mono-home[lang="zh-CN"] :is(.mono-story p,.mono-hero-copy p,.mono-future-card p,.mono-lead-card h3,.mono-closing h2) { max-width: none; }
+.chapter-mono.mono-home[lang="zh-CN"] p {
+ line-height: 1.8;
+ letter-spacing: normal;
+}
+.chapter-mono.mono-home[lang="zh-CN"] .mono-story p,
+.chapter-mono.mono-home[lang="zh-CN"] .mono-hero-copy p { max-width: 43ch; }
+.chapter-mono.mono-home[lang="zh-CN"] .mono-future-card p { max-width: none; }
 .chapter-mono.mono-home[lang="zh-CN"] .project-index button { min-width: 0; }
 .chapter-mono.mono-home[lang="zh-CN"] .project-index button span { overflow-wrap: anywhere; }
 @media (max-width: 800px) {
- .chapter-mono.mono-home[lang="zh-CN"] .mono-story h2 { font-size: clamp(32px,8vw,56px); }
+ .chapter-mono.mono-home[lang="zh-CN"] .mono-story p { font-size: 13px; line-height: 1.65; }
 }
-
 
 /* MyanEnglish retains the original MONO display typography and line breaks.
    Only mixed-script prose needs extra leading and Myanmar glyph fallbacks. */
