@@ -3,6 +3,9 @@
 	import { base } from '$app/paths';
 
 	const images = base + '/images/journey/2025';
+	const memories = base + '/images/journey/2026';
+	let showCampingVideo = false;
+	let videoFailed = false;
 	const stages = [
 		{
 			label: '01 · Evidence',
@@ -133,12 +136,18 @@
 			<p>Production brought new requirements, more questions about accuracy, and meetings across time zones. Some nights I didn't get to the gym until around 9 PM. By the time I got home, it was 11:30 PM.</p>
 			<p>Even when I slept, I was still thinking about work. I found myself getting frustrated. Eventually, I had to remember that not everyone works the same way I do, and that expecting them to was not a fair way to lead.</p>
 		</div>
+		<div class="late-evening">
+		<figure class="story-photo gym-memory">
+			<img src={memories + '/gym-locker-room.jpg'} alt="A personal photograph taken in the gym locker room" loading="lazy" decoding="async" />
+			<figcaption>Made it to the gym. :&gt;</figcaption>
+		</figure>
 		<div class="evening-panel" aria-label="Illustrative evening when meetings ran late">
 			<p class="story-label">ONE OF THOSE EVENINGS</p>
 			<div class="evening-axis"><span>6 PM</span><span>9 PM</span><span>12 AM</span></div>
 			<div class="evening-bar" aria-hidden="true"><span></span><span></span><i></i></div>
 			<div class="evening-legend"><div><i></i><span>Work / meetings</span><strong>Until ~9 PM</strong></div><div><i></i><span>Gym + travel</span><strong>9–11:30 PM</strong></div><div><i></i><span>Back home</span><strong>11:30 PM</strong></div></div>
 			<p class="lead-note">An illustrative late-meeting evening, not a measured daily schedule.</p>
+		</div>
 		</div>
 	</section>
 
@@ -161,6 +170,52 @@
 			<h4>I don't want to stop building.<br /><em>I want to build something of my own.</em></h4>
 			<p>I still love software. But I also want to be able to use what I've learned for myself and my family. My mother runs a hotel, and I've thought about ways technology could help with our own business, as well as new ideas for hospitality back home.</p>
 			<p>There are plenty of practical problems to figure out first. I don't have it all planned out. I just want the freedom to spend my time on things I care about.</p>
+		</div>
+		<div class="future-memory">
+			<div class="lead-copy">
+				<p class="story-label">BACK HOME · TAUNGGYI</p>
+				<h5 class="future-heading">Some plans are already taking shape.</h5>
+				<p>My mother bought a new piece of land and sent me a video showing the area. She wants to turn it into an outdoor camping space. I love that there is something real behind these ideas now, even if there is still a lot to figure out.</p>
+			</div>
+			<figure class="camping-film">
+				<div class="camping-frame">
+					{#if showCampingVideo}
+						<video src={memories + '/outdoor-camping-site.mp4'} controls playsinline preload="metadata" aria-label="My mother showing the newly purchased camping site" on:error={() => (videoFailed = true)}>
+							Your browser does not support embedded video.
+						</video>
+						{#if videoFailed}
+							<p class="lead-note">The embedded video could not be played. <a href={memories + '/outdoor-camping-site.mp4'} target="_blank" rel="noopener noreferrer">Open the original video ↗</a></p>
+						{/if}
+					{:else}
+						<button type="button" class="camping-play" on:click={() => { videoFailed = false; showCampingVideo = true; }}>
+							<span class="camping-orbit" aria-hidden="true">▶</span>
+							<span class="story-label">A VIDEO FROM MOM</span>
+							<strong>See the land with her.</strong>
+							<small>Load video · original recording</small>
+						</button>
+					{/if}
+				</div>
+				<figcaption>My mother showing me the land where she hopes to create an outdoor camping retreat. {#if showCampingVideo}<button class="film-close" type="button" on:click={() => (showCampingVideo = false)}>Close video ↑</button>{/if}</figcaption>
+			</figure>
+			<div class="future-plans">
+				<figure class="plan-sheet">
+					<div class="plan-header"><span>PLAN / 01</span><span>OUTDOOR RETREAT</span></div>
+					<a href={memories + '/outdoor-camping-layout.jpg'} target="_blank" rel="noopener noreferrer" aria-label="Open the original camping land layout">
+						<img src={memories + '/outdoor-camping-layout.jpg'} alt="The layout of the newly purchased land intended for an outdoor camping project" loading="lazy" decoding="async" />
+					</a>
+					<figcaption><strong>A place to begin.</strong><span>The layout of the newly purchased land. Still a plan, with practical questions to solve.</span><a href={memories + '/outdoor-camping-layout.jpg'} target="_blank" rel="noopener noreferrer">View full layout ↗</a></figcaption>
+				</figure>
+				<figure class="plan-sheet">
+					<div class="plan-header"><span>PLAN / 02</span><span>FIVE-STOREY HOSTEL</span></div>
+					<a href={memories + '/hostel-architectural-design.jpg'} target="_blank" rel="noopener noreferrer" aria-label="Open the original hostel architectural design">
+						<img src={memories + '/hostel-architectural-design.jpg'} alt="Architectural rendering of the planned five-storey hostel near Taunggyi University" loading="lazy" decoding="async" />
+					</a>
+					<figcaption><strong>Another kind of project.</strong><span>A five-storey hostel near Taunggyi University, now beginning construction. This is the architect's proposed design, not a photograph of the completed building.</span><a href={memories + '/hostel-architectural-design.jpg'} target="_blank" rel="noopener noreferrer">View architectural design ↗</a></figcaption>
+				</figure>
+			</div>
+			<div class="lead-copy future-reflection">
+				<p>Maybe one day, the things I've learned about building software, designing systems and creating content will be useful for our own business too. That is the kind of future I want to work toward.</p>
+			</div>
 		</div>
 		<div class="ambition-grid">
 			{#each ambitions as item}
@@ -227,7 +282,38 @@
 	.ambition-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 3rem; }
 	.ambition-grid article { min-width: 0; padding: clamp(1.2rem,3vw,2rem); background: linear-gradient(145deg,rgba(27,52,79,.34),rgba(7,15,30,.72)); border: 1px solid rgba(159,222,255,.15); }
 	.ambition-grid h5 { margin-block: 1rem .9rem; }
+	/* Personal photographs and original plans, in the archive's celestial palette. */
+	.late-evening { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: clamp(1.2rem,4vw,3rem); margin-top: 3rem; }
+	.late-evening .evening-panel { margin-top: 0; min-width: 0; }
+	.gym-memory { margin: 0; }
+	.gym-memory img { display: block; width: 100%; height: auto; min-height: 0; max-height: 34rem; object-fit: contain; }
+	.future-memory { margin-top: clamp(3rem,7vw,6rem); padding-top: 2rem; border-top: 1px solid rgba(159,222,255,.18); }
+	.future-heading { font-family: var(--display); font-weight: 400; font-size: clamp(2rem,4vw,3.6rem); line-height: 1.12; color: #eef8ff; margin: 1rem 0; }
+	.camping-film { margin: 2.5rem 0 3.5rem; }
+	.camping-frame { border: 1px solid rgba(159,222,255,.24); background: #07101f; }
+	.camping-play { display: grid; justify-items: center; align-content: center; gap: .9rem; width: 100%; min-height: clamp(230px,38vw,390px); padding: 2rem 1rem; border: 0; color: #eef8ff; cursor: pointer; background: radial-gradient(ellipse at 50% 50%,rgba(66,128,178,.19),transparent 62%), repeating-linear-gradient(0deg,transparent 0 39px,rgba(143,220,255,.035) 39px 40px), repeating-linear-gradient(90deg,transparent 0 39px,rgba(143,220,255,.035) 39px 40px), #081322; }
+	.camping-play strong { font-family: var(--display); font-size: clamp(1.7rem,3.5vw,2.7rem); font-weight: 400; }
+	.camping-play small { color: #9cb6ca; font-size: .78rem; }
+	.camping-orbit { width: 4rem; height: 4rem; display: grid; place-items: center; border: 1px solid #8fdcff; border-radius: 50%; color: #8fdcff; box-shadow: 0 0 35px #8fdcff25; transition: transform .25s; }
+	.camping-play:hover .camping-orbit { transform: scale(1.12); }
+	.camping-play:focus-visible, .film-close:focus-visible, .plan-sheet a:focus-visible { outline: 2px solid #8fdcff; outline-offset: 4px; }
+	.camping-frame video { display: block; width: 100%; height: auto; max-height: 70svh; object-fit: contain; background: #03060c; }
+	.camping-frame > .lead-note { padding: 0 1rem 1rem; }
+	.camping-film figcaption { color: #9aadc1; font-size: .82rem; line-height: 1.65; margin-top: .8rem; }
+	.film-close { display: inline-block; color: #8fdcff; border: 0; background: transparent; text-decoration: underline; cursor: pointer; margin-left: .5rem; font-size: inherit; }
+	.future-plans { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,3vw,2rem); align-items: start; }
+	.plan-sheet { margin: 0; min-width: 0; border: 1px solid rgba(159,222,255,.19); padding: clamp(.75rem,2vw,1.2rem); background: repeating-linear-gradient(90deg,transparent 0 29px,rgba(143,220,255,.028) 29px 30px), repeating-linear-gradient(0deg,transparent 0 29px,rgba(143,220,255,.028) 29px 30px), #0a1627; }
+	.plan-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; color: #8fdcff; font-size: .65rem; letter-spacing: .1em; margin-bottom: .8rem; }
+	.plan-sheet > a { display: block; }
+	.plan-sheet img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; background: #08101e; border: 1px solid #293e52; }
+	.plan-sheet figcaption { display: grid; gap: .7rem; padding-top: 1rem; color: #aab9c9; line-height: 1.65; font-size: .86rem; }
+	.plan-sheet figcaption strong { font-family: var(--display); font-size: clamp(1.4rem,2.5vw,2rem); font-weight: 400; color: #eef8ff; line-height: 1.15; }
+	.plan-sheet figcaption a { color: #8fdcff; font-size: .78rem; text-decoration: underline; }
+	.future-reflection { margin-top: 2.2rem; }
 	@media (max-width: 760px) {
+		.late-evening, .future-plans { grid-template-columns: 1fr; }
+		.gym-memory { width: 100%; max-width: 420px; margin-inline: auto; }
+		.camping-film { margin-bottom: 2rem; }
 		.lead-beat--split { grid-template-columns: 1fr; }
 		.responsibility-list article { grid-template-columns: 2rem minmax(0,1fr); gap: .6rem; }
 		.responsibility-list p { grid-column: 2; }
@@ -239,5 +325,7 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.growth-thread::after { box-shadow: none; }
+		.camping-orbit { transition: none; }
+		.camping-play:hover .camping-orbit { transform: none; }
 	}
 </style>
