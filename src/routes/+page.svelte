@@ -1,17 +1,11 @@
 <script lang="ts">
-	import Hero from '$lib/components/Hero.svelte';
-	import JourneyTimeline from '$lib/components/JourneyTimeline.svelte';
-	import { journey } from '$lib/data/journey';
+	import JourneyChapterTechnicalLead from '$lib/components/JourneyChapterTechnicalLead.svelte';
 </script>
 
 <svelte:head>
-	<title>Hein Min Min Maw — Journey</title>
-	<meta
-		name="description"
-		content="A personal record of the things Hein Min Min Maw has built, learned, failed at, enjoyed, and figured out along the way."
-	/>
-	<meta name="theme-color" content="#070707" />
+	<title>Hein Min Min Maw — Beyond my own code</title>
+	<meta name="description" content="Developer, creator, technical lead. A personal portfolio and a life in layers." />
+	<meta name="theme-color" content="#e8e8e5" />
 </svelte:head>
 
-<Hero />
-<JourneyTimeline nodes={journey} />
+<JourneyChapterTechnicalLead home={true} />
