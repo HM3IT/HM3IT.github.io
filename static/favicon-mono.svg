@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>H3IN — MONO H</title>
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#292b2d"/><stop offset=".52" stop-color="#141516"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fafaf8"/><stop offset=".45" stop-color="#d5d7d8"/><stop offset="1" stop-color="#92979b"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="url(#case)" stroke="#44474a" stroke-width="1"/>
+  <path d="M20 12H32L27 29H40L45 12H57L44 49H32L37 39H24L19 52H7Z" fill="url(#silver)"/>
+  <path d="M46 44H57L54 55H43Z" fill="#ff252d"/>
+</svg>
