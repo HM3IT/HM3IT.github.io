@@ -68,7 +68,8 @@ body { overflow-x: clip; }
 }
 .route-curtain.revealing .metal-layer {
 	animation: metal-reveal 420ms cubic-bezier(.7,0,.25,1) both;
-	animation-delay: calc(var(--layer) * 55ms);
+	/* The topmost plate departs first, uncovering each plate underneath. */
+	animation-delay: calc((3 - var(--layer)) * 55ms);
 }
 @keyframes metal-cover {
 	from { transform: translate3d(calc(var(--metal-direction) * -110%),0,0); }
