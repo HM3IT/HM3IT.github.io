@@ -11,12 +11,18 @@
 	let systemReduced = false;
 	let progress = 0;
 	let covered = false;
+	let revealing = false;
+	let reverse = false;
+	let transitionId = 0;
+	let finishTimer = 0;
 	let switching = false;
 	let coverStarted = 0;
 	let entryTimer = 0;
 	let revealTimer = 0;
 	let progressFrame = 0;
-	const coverDuration = 220;
+	// 420ms sweep + three 55ms stagger intervals.
+	const coverDuration = 585;
+	const revealDuration = 585;
 
 	$: active = $page.route.id === '/journey' ? 'journey' : 'home';
 	$: showNavigation = $page.route.id === '/' || $page.route.id === '/journey';
@@ -36,17 +42,27 @@
 		if (!progressFrame) progressFrame = window.requestAnimationFrame(measureProgress);
 	}
 
-	function cover() {
+	function cover(towardHome: boolean) {
 		window.clearTimeout(revealTimer);
+		window.clearTimeout(finishTimer);
+		transitionId += 1;
+		reverse = towardHome;
+		revealing = false;
 		covered = true;
 		coverStarted = performance.now();
 	}
 
-	async function reveal() {
+	async function reveal(id = transitionId) {
 		await tick();
+		if (id !== transitionId || !covered) return;
 		window.clearTimeout(revealTimer);
 		revealTimer = window.setTimeout(() => {
+			if (id !== transitionId) return;
 			covered = false;
+			revealing = true;
+			finishTimer = window.setTimeout(() => {
+				if (id === transitionId) revealing = false;
+			}, revealDuration);
 		}, Math.max(0, coverDuration - (performance.now() - coverStarted)));
 	}
 
@@ -68,12 +84,13 @@
 			}
 			return;
 		}
-		cover();
+		cover(to.route.id === '/');
 		if (type !== 'link') return;
 
 		const destination = to.url.pathname + to.url.search + to.url.hash;
 		cancel();
 		switching = true;
+		const id = transitionId;
 		entryTimer = window.setTimeout(async () => {
 			try {
 				await goto(destination);
@@ -81,7 +98,7 @@
 				console.error('Route transition could not complete:', error);
 			} finally {
 				switching = false;
-				await reveal();
+				await reveal(id);
 			}
 		}, coverDuration);
 	});
@@ -108,6 +125,7 @@
 			observer?.disconnect();
 			window.clearTimeout(entryTimer);
 			window.clearTimeout(revealTimer);
+			window.clearTimeout(finishTimer);
 			if (progressFrame) window.cancelAnimationFrame(progressFrame);
 		};
 	});
@@ -126,4 +144,8 @@
 	</main>
 </div>
 
-<div class="route-curtain" class:covered={covered} aria-hidden="true"></div>
+<div class="route-curtain" class:covered={covered} class:revealing={revealing} class:reverse={reverse} aria-hidden="true">
+	{#each [0, 1, 2, 3] as layer}
+		<div class="metal-layer" style:--layer={layer}></div>
+	{/each}
+</div>
