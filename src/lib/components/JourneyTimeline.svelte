@@ -9,7 +9,7 @@
 	import JourneyChapter2025 from './JourneyChapter2025.svelte';
 	import JourneyChapterCreator from './JourneyChapterCreator.svelte';
 	import JourneyChapterCrossroad from './JourneyChapterCrossroad.svelte';
-	import JourneyChapterTechnicalLead from './JourneyChapterTechnicalLead.svelte';
+	import JourneyChapterTechnicalLeadArchive from './JourneyChapterTechnicalLeadArchive.svelte';
 	import type { JourneyNode } from '$lib/data/journey';
 
 	export let nodes: JourneyNode[] = [];
@@ -137,7 +137,7 @@
 					</div>
 				{:else if expandedId === node.id && node.id === 'technical-lead'}
 					<div class="node-expansion" id={`chapter-${node.id}`}>
-						<JourneyChapterTechnicalLead />
+						<JourneyChapterTechnicalLeadArchive />
 					</div>
 				{/if}
 
