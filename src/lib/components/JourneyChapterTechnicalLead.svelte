@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
-	import SiteTabs from './SiteTabs.svelte';
+	import { motionOverride } from '$lib/stores/siteMotion';
 	import MonoPortfolioProjects from './MonoPortfolioProjects.svelte';
 
 	export let home = false;
@@ -29,12 +29,12 @@
 			p.querySelector<T>(scope(s))!;
 		const qa = <T extends HTMLElement = HTMLElement>(s: string, p: ParentNode = root) =>
 			Array.from(p.querySelectorAll<T>(scope(s)));
-		const motion = q<HTMLButtonElement>('#motion');
+		const motion = root.querySelector<HTMLButtonElement>('#mono-motion');
 		const media = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const controller = new AbortController();
 		const signal = controller.signal;
-		let reduced = media.matches, manual = false, raf = 0;
-		const navHeight = () => q('.top').offsetHeight;
+		let reduced = media.matches, override: boolean | null = null, raf = 0;
+		const navHeight = () => (document.querySelector<HTMLElement>('.site-header')?.offsetHeight ?? 0) + (root.querySelector<HTMLElement>('.mono-top')?.offsetHeight ?? 0);
 		const progress = (el: HTMLElement, sticky: HTMLElement) =>
 			clamp((navHeight() - el.getBoundingClientRect().top) / Math.max(1, el.offsetHeight - sticky.offsetHeight));
 		const exhibits: Exhibit[] = qa('[data-exhibit]').map(el => ({ el, sticky: q('.sticky', el), last: -1, pointer: { x: 0, y: 0 } }));
@@ -101,12 +101,15 @@
 		function schedule() { if (!raf) raf = window.requestAnimationFrame(update); }
 		function setMotion() {
 			root.classList.toggle('mono-reduced', reduced);
-			motion.textContent = 'Motion: ' + (reduced ? 'off' : 'on');
-			motion.setAttribute('aria-pressed', String(reduced));
+			if (motion) {
+				motion.textContent = 'Motion: ' + (reduced ? 'off' : 'on');
+				motion.setAttribute('aria-pressed', String(reduced));
+			}
 			schedule();
 		}
-		motion.addEventListener('click', () => { manual = true; reduced = !reduced; setMotion(); }, { signal });
-		media.addEventListener('change', e => { if (!manual) { reduced = e.matches; setMotion(); } }, { signal });
+		const unsubscribe = motionOverride.subscribe(value => { override = value; reduced = value ?? media.matches; setMotion(); });
+		motion?.addEventListener('click', () => motionOverride.set(!reduced), { signal });
+		media.addEventListener('change', e => { if (override === null) { reduced = e.matches; setMotion(); } }, { signal });
 		window.addEventListener('scroll', schedule, { passive: true, signal });
 		window.addEventListener('resize', schedule, { signal });
 		root.addEventListener('click', e => {
@@ -151,26 +154,24 @@
 			c.addEventListener('pointerleave', () => { c.style.setProperty('--card-x', '0deg'); c.style.setProperty('--card-y', '0deg'); }, { signal });
 		});
 		setMotion();
-		return () => { controller.abort(); if (raf) window.cancelAnimationFrame(raf); };
+		return () => { unsubscribe(); controller.abort(); if (raf) window.cancelAnimationFrame(raf); };
 	});
 </script>
 
 <div class="chapter-mono" class:mono-home={home} bind:this={root}>
-<header class="mono-top">
-	<a href={home ? base + '/' : '#mono-top'} class="mono-brand">H3IN<span> / MONO</span>
-	</a>
-	<nav class="mono-nav" aria-label={home ? 'Primary navigation and page sections' : 'Chapter sections'}>
-	{#if home}<SiteTabs active="home" />{/if}
-	<a href="#mono-ai">{home ? 'Expertise' : 'AI'}</a>
-	{#if home}<a class="portfolio-work-link" href="#mono-projects">Work</a>{/if}
-	<a href="#mono-creator">Creator</a>
-	{#if !home}<a href="#mono-lead">Leadership</a>{/if}
-	<a href="#mono-future">{home ? 'Toolkit' : 'Future'}</a>
-	</nav>
-	<button class="mono-motion" id="mono-motion" aria-pressed="false">Motion: on</button>
-	<div class="mono-progress">
-	</div>
+{#if !home}
+	<header class="mono-top">
+		<a href="#mono-top" class="mono-brand">H3IN<span> / CH.10</span></a>
+		<nav class="mono-nav" aria-label="Chapter 10 sections">
+			<a href="#mono-ai">AI</a>
+			<a href="#mono-creator">Creator</a>
+			<a href="#mono-lead">Leadership</a>
+			<a href="#mono-future">Future</a>
+		</nav>
+		<button type="button" class="mono-motion" id="mono-motion" aria-pressed="false">Motion: on</button>
+		<div class="mono-progress"></div>
 	</header>
+{/if}
 <div id="mono-top">
 	<section class="mono-hero mono-pad" id="mono-hero">
 	<div class="mono-hero-grid">
