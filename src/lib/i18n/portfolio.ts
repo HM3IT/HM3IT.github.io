@@ -354,17 +354,9 @@ const translations: Record<string, [string, string]> = {
     "Exhibit 02 — Creator / YouTube",
     "Exhibit 02 — Creator / YouTube"
   ],
-  "05 / Content creation · Kuro Hein": [
-    "05 / Content creation · Kuro Hein",
-    "05 / Content creation · Kuro Hein"
-  ],
   "More than an engineer.": [
     "More than an engineer.",
     "More than an engineer."
-  ],
-  "Kuro Hein is my YouTube channel focused on short-form gaming stories and lore, from research and scriptwriting to voice-over and video editing.": [
-    "Coding အပြင် Content Creation ကိုလည်း စိတ်ဝင်စားပါတယ်။ Kuro Hein ဆိုတဲ့ YouTube Channel မှာ Gaming Lore နဲ့ Theory Video တွေကို Research လုပ်တာကနေ Script Writing, Voice-over, Video Editing အထိ ကိုယ်တိုင်လုပ်ခဲ့ပါတယ်။",
-    "除了写代码，我也热爱内容创作。在我的 YouTube 频道 Kuro Hein，从游戏剧情研究、脚本创作到配音和视频剪辑，都是我亲自完成的。"
   ],
   "Reach. Connection.": [
     "Reach. Connection.",
@@ -398,14 +390,6 @@ const translations: Record<string, [string, string]> = {
     "Step 3: Dreaming",
     "步骤 3：成果"
   ],
-  "Visit Kuro Hein ↗": [
-    "Visit Kuro Hein ↗",
-    "访问 Kuro Hein ↗"
-  ],
-  "Watch the viral Short ↗": [
-    "Watch the viral Short ↗",
-    "观看热门 Shorts ↗"
-  ],
   "SAVED CHANNEL ANALYTICS": [
     "SAVED CHANNEL ANALYTICS",
     "SAVED CHANNEL ANALYTICS"
@@ -417,10 +401,6 @@ const translations: Record<string, [string, string]> = {
   "Stories worth sharing.": [
     "Stories worth sharing.",
     "Stories worth sharing."
-  ],
-  "KURO HEIN / NOV 2026": [
-    "KURO HEIN / NOV 2026",
-    "KURO HEIN / NOV 2026"
   ],
   "Subscribers": [
     "Subscribers",
@@ -789,6 +769,18 @@ const translations: Record<string, [string, string]> = {
   "Full-stack": [
     "Full-stack",
     "全栈"
+  ],
+  "05 / Content creation": [
+    "05 / Content creation",
+    "05 / Content creation"
+  ],
+  "I create short-form gaming stories and lore, from research and scriptwriting to voice-over and video editing.": [
+    "Coding အပြင် Content Creation ကိုလည်း စိတ်ဝင်စားပါတယ်။ Gaming Lore နဲ့ Theory Video တွေကို Research လုပ်တာကနေ Script Writing, Voice-over, Video Editing အထိ ကိုယ်တိုင်လုပ်ခဲ့ပါတယ်။",
+    "除了写代码，我也热爱内容创作。从游戏剧情研究、脚本创作到配音和视频剪辑，都是我亲自完成的。"
+  ],
+  "CHANNEL / NOV 2026": [
+    "CHANNEL / NOV 2026",
+    "CHANNEL / NOV 2026"
   ]
 };
 
