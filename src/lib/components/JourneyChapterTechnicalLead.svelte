@@ -18,8 +18,8 @@
 		['STILL DREAMING', 'Every week', 'Thinking of returning', 'Not the end.', 'WHAT COMES NEXT']
 	];
 	const portfolioCreatorData = [
-		['SAVED CHANNEL ANALYTICS', '52.3M', 'Lifetime channel views', 'Stories worth sharing.', 'KURO HEIN / NOV 2026'],
-		['SAVED CHANNEL ANALYTICS', '14,789', 'Subscribers', 'One frame at a time.', 'KURO HEIN / NOV 2026'],
+		['SAVED CHANNEL ANALYTICS', '52.3M', 'Lifetime channel views', 'Stories worth sharing.', 'CHANNEL / NOV 2026'],
+		['SAVED CHANNEL ANALYTICS', '14,789', 'Subscribers', 'One frame at a time.', 'CHANNEL / NOV 2026'],
 		['VIRAL SHORT / JULY 2025', '2.3M', 'Views on one Short', 'Every frame matters.', 'VIDEO MILESTONE']
 	];
 	const clamp = (x: number) => Math.max(0, Math.min(1, x));
@@ -388,10 +388,10 @@
 	<div class="mono-sticky mono-pad">
 	<span class="mono-micro mono-exhibit-index">{translate(language, "Exhibit 02 — Creator / YouTube")}</span>
 	<div class="mono-story">
-	<div class="mono-eyebrow">{home ? translate(language, "05 / Content creation · Kuro Hein") : '04 / The other side of my life'}</div>
+	<div class="mono-eyebrow">{home ? translate(language, "05 / Content creation") : '04 / The other side of my life'}</div>
 	<div class="mono-stage mono-active">
 	{#if home}<h2>More than<br />an engineer.</h2>{:else}<h2>I used to<br>make things<br>for myself.</h2>{/if}
-	<p>{home ? translate(language, "Kuro Hein is my YouTube channel focused on short-form gaming stories and lore, from research and scriptwriting to voice-over and video editing.") : 'Research, writing, voice-over, editing. I could spend hours making a short video and genuinely enjoy the process.'}</p>
+	<p>{home ? translate(language, "I create short-form gaming stories and lore, from research and scriptwriting to voice-over and video editing.") : 'Research, writing, voice-over, editing. I could spend hours making a short video and genuinely enjoy the process.'}</p>
 	</div>
 	<div class="mono-stage">
 	{#if home}<h2>Reach.<br />Connection.</h2>{:else}<h2>One more<br>video.</h2>{/if}
@@ -410,7 +410,6 @@
 	</button>
 	</div>
 	<span class="mono-micro mono-stage-count">01 / 03</span>
-	{#if home}<div class="portfolio-creator-links"><a href="https://www.youtube.com/@kurohein" target="_blank" rel="noopener noreferrer">{translate(language, "Visit Kuro Hein ↗")}</a><a href="https://youtube.com/shorts/QZGzkR1dw7s" target="_blank" rel="noopener noreferrer">{translate(language, "Watch the viral Short ↗")}</a></div>{/if}
 	</div>
 	<div class="mono-visual">
 	<div class="mono-filmstrip">
@@ -435,7 +434,7 @@
 	<div class="mono-play-mark">▷</div>
 	<div class="mono-short-copy">
 	<span>H3IN / SHORTS</span><b id="mono-short-title">{home ? translate(language, 'Stories worth sharing.') : 'Every frame matters.'}</b>
-	<span id="mono-short-note">{home ? translate(language, 'KURO HEIN / NOV 2026') : 'CREATOR ARCHIVE'}</span>
+	<span id="mono-short-note">{home ? translate(language, 'CHANNEL / NOV 2026') : 'CREATOR ARCHIVE'}</span>
 	</div>
 	<div class="mono-short-meta">
 	<span>{translate(language, "Shorts / concept")}</span>
@@ -569,7 +568,7 @@
 	<div class="mono-eyebrow">{home ? translate(language, "07 / About & contact") : 'End of chapter 10 / Still figuring it out'}</div>
 	<h2>{home ? translate(language, "Always building something.") : 'The freedom to choose what I build next.'}</h2>
 	<p>{home ? translate(language, "Software, applied AI, creative media and interactive digital experiences.") : "Everything I've learned has somewhere to go."}</p>
-	{#if home}<div class="portfolio-contact"><a href="https://github.com/HM3IT" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.youtube.com/@kurohein" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href={base + '/journey/'}>{translate(language, "Personal Journey ↗")}</a></div>{/if}
+	{#if home}<div class="portfolio-contact"><a href="https://github.com/HM3IT" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={base + '/journey/'}>{translate(language, "Personal Journey ↗")}</a></div>{/if}
 	</div>
 	</section>
 	</div>
