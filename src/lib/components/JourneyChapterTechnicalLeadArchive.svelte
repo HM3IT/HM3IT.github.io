@@ -157,6 +157,7 @@
 			<h4>I used to make things for myself.</h4>
 			<p>Research, scriptwriting, voice-over, editing. I could spend hours making a Short and genuinely enjoy the process.</p>
 			<p>I think about returning to content creation almost every week. I didn't lose the desire to create. I lost the time.</p>
+			<p><a href="https://www.youtube.com/@kurohein" target="_blank" rel="noopener noreferrer">Visit Kuro Hein ↗</a> · <a href="https://youtube.com/shorts/QZGzkR1dw7s" target="_blank" rel="noopener noreferrer">Watch the viral Short ↗</a></p>
 		</div>
 		<figure class="story-photo lead-photo">
 			<img src={images + '/youtube-editing.png'} alt="A reconstruction of my YouTube editing setup and CapCut timeline" loading="lazy" decoding="async" />
