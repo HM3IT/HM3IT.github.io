@@ -314,14 +314,6 @@ const translations: Record<string, [string, string]> = {
     "Hackathon winner.",
     "Hackathon winner."
   ],
-  "AgentricAI was announced as the Claims category winner in Zurich's hackathon.": [
-    "Zurich Hackathon မှာ AgentricAI Team က Claims Category Winner အဖြစ် ရွေးချယ်ခံခဲ့ရပါတယ်။",
-    "我们团队 AgentricAI 在 Zurich 举办的 Hackathon（黑客松）中获得了理赔赛道冠军。"
-  ],
-  "Hackathon announcement naming AgentricAI as Claims category winner": [
-    "Hackathon announcement naming AgentricAI as Claims category winner",
-    "AgentricAI 获得理赔类别冠军的公告"
-  ],
   "2023 / Diploma showcase": [
     "2023 / Diploma showcase",
     "2023 / Diploma showcase"
@@ -722,21 +714,9 @@ const translations: Record<string, [string, string]> = {
     "View repository",
     "查看代码仓库"
   ],
-  "AI Insurance Solution": [
-    "AI Insurance Solution",
-    "AI Insurance Solution"
-  ],
   "Applied AI / Hackathon winner": [
     "Applied AI / Hackathon winner",
     "Applied AI / Hackathon winner"
-  ],
-  "A claims assessment concept that interprets evidence and policy conditions to support consistent claim decisions.": [
-    "Evidence နဲ့ Insurance Policy Conditions တွေကို interpret လုပ်ပြီး Claim Decision တွေ ပို consistent ဖြစ်လာအောင် support ပေးတဲ့ AI Solution Concept ပါ။",
-    "这是一个 AI 理赔评估方案，通过解读证据和保单条款，为理赔判断提供支持，让决策更加一致。"
-  ],
-  "Full-stack engineering, business-rule interpretation and later technical leadership. Client-specific details are intentionally omitted.": [
-    "အစပိုင်းမှာ Full-stack Development နဲ့ Business Rules ပိုင်းကို လုပ်ခဲ့ပြီး နောက်ပိုင်းမှာ Technical Lead အဖြစ် တာဝန်ယူခဲ့ပါတယ်။ Client-specific Details တွေကိုတော့ ထည့်မပြထားပါဘူး။",
-    "前期我负责全栈开发和业务规则梳理，之后承担了技术负责人的职责。出于保密考虑，这里不展示客户专属细节。"
   ],
   "Applied AI": [
     "Applied AI",
@@ -781,6 +761,22 @@ const translations: Record<string, [string, string]> = {
   "CHANNEL / NOV 2026": [
     "CHANNEL / NOV 2026",
     "CHANNEL / NOV 2026"
+  ],
+  "Won the claims category of an international AI hackathon. Client identity withheld under NDA.": [
+    "International AI Hackathon မှာ Claims Category Winner ဖြစ်ခဲ့ပါတယ်။ NDA ကြောင့် Client Name ကို ဖော်ပြမထားပါဘူး။",
+    "在国际 AI 黑客松中获得理赔赛道冠军。根据保密协议，不公开客户名称。"
+  ],
+  "AI Travel Insurance Claims": [
+    "AI Travel Insurance Claims",
+    "AI Travel Insurance Claims"
+  ],
+  "AI-powered travel insurance claims assessment for an international insurance group with operations in Switzerland and the United States, using evidence and policy conditions to support consistent decisions.": [
+    "Switzerland နဲ့ United States မှာ လုပ်ငန်းလည်ပတ်နေတဲ့ International Insurance Group အတွက် Evidence နဲ့ Policy Conditions တွေကို အသုံးပြုပြီး Claim Decision တွေ ပို consistent ဖြစ်လာအောင် support ပေးတဲ့ AI Solution ပါ။",
+    "为一家在瑞士和美国开展业务的国际保险集团开发 AI 旅行保险理赔评估系统，通过解读证据和保单条款，支持一致的理赔判断。"
+  ],
+  "Full-stack engineering, business-rule interpretation and later technical leadership. Client name and confidential project details are withheld under NDA.": [
+    "အစပိုင်းမှာ Full-stack Development နဲ့ Business Rules ပိုင်းကို လုပ်ခဲ့ပြီး နောက်ပိုင်းမှာ Technical Lead အဖြစ် တာဝန်ယူခဲ့ပါတယ်။ NDA ကြောင့် Client Name နဲ့ Confidential Project Details တွေကို ဖော်ပြမထားပါဘူး။",
+    "前期负责全栈开发和业务规则梳理，之后担任技术负责人。根据保密协议，不公开客户名称及项目保密细节。"
   ]
 };
 
