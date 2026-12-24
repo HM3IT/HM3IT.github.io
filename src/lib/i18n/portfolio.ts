@@ -777,6 +777,14 @@ const translations: Record<string, [string, string]> = {
   "Full-stack engineering, business-rule interpretation and later technical leadership. Client name and confidential project details are withheld under NDA.": [
     "အစပိုင်းမှာ Full-stack Development နဲ့ Business Rules ပိုင်းကို လုပ်ခဲ့ပြီး နောက်ပိုင်းမှာ Technical Lead အဖြစ် တာဝန်ယူခဲ့ပါတယ်။ NDA ကြောင့် Client Name နဲ့ Confidential Project Details တွေကို ဖော်ပြမထားပါဘူး။",
     "前期负责全栈开发和业务规则梳理，之后担任技术负责人。根据保密协议，不公开客户名称及项目保密细节。"
+  ],
+  "Official hackathon award announcement": [
+    "Official Hackathon Award Announcement",
+    "官方黑客松获奖公告"
+  ],
+  "View official challenge results ↗": [
+    "View official challenge results ↗",
+    "查看官方挑战赛结果 ↗"
   ]
 };
 
