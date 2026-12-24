@@ -363,6 +363,8 @@
 			<article class="portfolio-award">
 				<div class="award-visual" aria-hidden="true"><svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M53 22h54v27c0 24-12 38-27 38S53 73 53 49zM53 29H34v18c0 15 12 24 25 24M107 29h19v18c0 15-12 24-25 24M80 87v15M60 103h40v9H60z"/><path d="m80 37 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/></svg></div>
 				<div class="mono-micro">{translate(language, "2025 / Claims category")}</div><h3>{translate(language, "Hackathon winner.")}</h3><p>{translate(language, "Won the claims category of an international AI hackathon. Client identity withheld under NDA.")}</p>
+				<img src={base + '/images/journey/2025/hackathon-award-annocement.png'} alt={translate(language, "Official hackathon award announcement")} loading="lazy" decoding="async" />
+				<a class="award-source" href="https://www.zurich.com/campaigns/zic/agenticai-hyperchallenge" target="_blank" rel="noopener noreferrer">{translate(language, "View official challenge results ↗")}</a>
 			</article>
 			<article class="portfolio-award">
 				<div class="award-visual" aria-hidden="true"><svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M56 70l-12 41 19-8 10 10 7-27 7 27 10-10 19 8-12-41"/><circle cx="80" cy="50" r="32"/><circle cx="80" cy="50" r="24"/><path d="m80 34 5 10 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z"/></svg></div>
